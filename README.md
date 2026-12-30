@@ -1,292 +1,682 @@
-# LUFFY Development Repository
-
-> 🚧 **Development Branch** - This is the main development repository for LUFFY (Learning to Reason Under Off‑Policy Guidance)
-
-## About LUFFY
-
-LUFFY is a reinforcement learning framework that bridges the gap between zero-RL and imitation learning by incorporating off-policy reasoning traces into the training process. This repository contains the core implementation and development work.
-
-## 🔧 Development Status
-
-This repository is under active development. Many features are currently being implemented or need refactoring.
-
-## 🚀 Quick Start
-
-⚠️ **Note**: This development version has incomplete implementations. Many features are marked as TODO and need to be completed before production use.
-
-```bash
-# Clone the repository
-git clone <repository-url>
-cd LUFFY
-
-# Install dependencies
-pip install -r luffy/requirements.txt
-
-# Note: Some functionality is incomplete - check TODO list below for details
-```
-
-## 📁 Repository Structure
-
-```
-LUFFY/
-├── luffy/                 # Core framework
-│   ├── deepscaler/        # Scaling utilities (⚠️ API integration needed)
-│   ├── verl/              # RL training components (⚠️ Some features incomplete)
-│   └── ...
-├── data/                  # Training data and scripts
-├── eval_scripts/          # Evaluation utilities
-├── exp_scripts/           # Experiment scripts
-└── README.md              # This file
-```
-
-## ⚠️ Development Notes
-
-- This is a **development version** with incomplete implementations
-- Many functions contain TODO markers indicating pending work
-- API integrations (OpenAI, Gemini) are currently placeholder implementations
-- FSDP and distributed training features need completion
-
-
-### 🔴 High Priority TODOs
-
-- **API Integration**: OpenAI and Gemini API implementations need completion
-- **Reward System**: Parallel processing and validation for reward computation  
-- **FSDP Training**: Model loading and distributed training setup
-- **Data Processing**: Batch dimension operations and tensor reshaping
-
-### 📝 Complete TODO List
-
-- [ ] **luffy/deepscaler/utils.py:45** - Implement OpenAI API client initialization
-- [ ] **luffy/deepscaler/utils.py:46** - Add proper authentication handling
-- [ ] **luffy/deepscaler/utils.py:47** - Implement exponential backoff retry logic for rate limits
-- [ ] **luffy/deepscaler/utils.py:48** - Add comprehensive error handling for different API errors
-- [ ] **luffy/deepscaler/utils.py:49** - Implement response parsing and validation
-- [ ] **luffy/deepscaler/utils.py:50** - Add logging for API calls and errors
-- [ ] **luffy/deepscaler/utils.py:51** - Support batch processing for multiple prompts
-- [ ] **luffy/deepscaler/utils.py:52** - Add timeout configuration for API calls
-- [ ] **luffy/deepscaler/utils.py:88** - Implement Vertex AI initialization and authentication
-- [ ] **luffy/deepscaler/utils.py:89** - Configure safety settings for content generation
-- [ ] **luffy/deepscaler/utils.py:90** - Set up GenerativeModel with proper system instructions
-- [ ] **luffy/deepscaler/utils.py:91** - Implement retry logic with exponential backoff
-- [ ] **luffy/deepscaler/utils.py:92** - Add comprehensive error handling for API access issues
-- [ ] **luffy/deepscaler/utils.py:93** - Handle rate limiting and quota management
-- [ ] **luffy/deepscaler/utils.py:94** - Implement response validation and text extraction
-- [ ] **luffy/deepscaler/utils.py:95** - Add support for different generation configurations
-- [ ] **luffy/test.py:1590** - add smaller page sizes when https://github.com/Dao-AILab/flash-attention/pull/824 is merged
-- [ ] **luffy/verl/examples/split_placement/split_monkey_patch.py:141** - make a canonical logger that supports various backend
-- [ ] **luffy/verl/tests/e2e/check_results.py:21** - this function needs error handling
-- [ ] **luffy/verl/tests/model/test_transformer.py:22** - (sgm): add more models for test
-- [ ] **luffy/verl/tests/model/test_transformer.py:50** - (sgm): we can construct the position_ids_rmpad here
-- [ ] **luffy/verl/tests/model/test_transformer.py:111** - (sgm): we can construct the position_ids_rmpad here
-- [ ] **luffy/verl/tests/model/test_transformers_ulysses.py:34** - (sgm): add more models for test
-- [ ] **luffy/verl/tests/model/test_transformers_ulysses.py:81** - (sgm): we can construct the position_ids_rmpad here
-- [ ] **luffy/verl/tests/model/test_transformers_ulysses.py:159** - (sgm): we can construct the position_ids_rmpad here
-- [ ] **luffy/verl/tests/ray/test_high_level_scheduling_api.py:25** - pass *args and **kwargs is bug prone and not very convincing
-- [ ] **luffy/verl/tests/ray/test_worker_group_basics.py:43** - pass *args and **kwargs is bug prone and not very convincing
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:54** - (sgm): support FSDP hybrid shard for larger model
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:83** - it seems that manual offload is slowly than FSDP offload
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:123** - (zhangchi.usc1992): 1. support create from random initialized model. 2. Support init with FSDP directly
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:199** - (zhangchi.usc1992, shengguangming) fix me. Current, auto_wrap_policy causes HFRollout to hang in Gemma
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:207** - add transformer policy
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:226** - add more optimizer args into config
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:252** - (sgm): support FSDP hybrid shard for larger model
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:263** - a sharding manager that do nothing?
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:391** - here, we should return all metrics
-- [ ] **luffy/verl/verl/mix_src/mix_fsdp_worker.py:517** - support DCP and save sharded checkpoints
-- [ ] **luffy/verl/verl/mix_src/mix_trainer.py:90** - add other ways to estimate advantages
-- [ ] **luffy/verl/verl/mix_src/mix_trainer.py:168** - support each role have individual ray_worker_group_cls,
-- [ ] **luffy/verl/verl/mix_src/mix_trainer.py:293** - we have to make sure the batch size is divisible by the dp size
-- [ ] **luffy/verl/verl/mix_src/mix_trainer.py:599** - make a canonical logger that supports various backend
-- [ ] **luffy/verl/verl/mix_src/mix_trainer.py:637** - add response length
-- [ ] **luffy/verl/verl/mix_src/mix_trainer_acc_rebatch.py:63** - we have to make sure the batch size is divisible by the dp size
-- [ ] **luffy/verl/verl/mix_src/mix_trainer_acc_rebatch.py:437** - make a canonical logger that supports various backend
-- [ ] **luffy/verl/verl/mix_src/mix_trainer_acc_rebatch.py:592** - check path
-- [ ] **luffy/verl/verl/mix_src/mix_trainer_acc_rebatch.py:628** - from remote not implemented yet
-- [ ] **luffy/verl/verl/models/llama/megatron/layers/parallel_attention.py:380** - llama does not have dropout in the config??
-- [ ] **luffy/verl/verl/models/llama/megatron/layers/parallel_decoder.py:78** - add sequence parallel operator reduce_scatter here
-- [ ] **luffy/verl/verl/models/llama/megatron/layers/parallel_decoder.py:86** - add sequence parallel operator all_gather here
-- [ ] **luffy/verl/verl/models/llama/megatron/layers/parallel_decoder.py:90** - add sequence parallel operator reduce_scatter here
-- [ ] **luffy/verl/verl/models/llama/megatron/modeling_llama_megatron.py:330** - for better performance, the sp padding should be removed at each layer. Not sure the performance gap
-- [ ] **luffy/verl/verl/models/llama/megatron/modeling_llama_megatron.py:588** - for better performance, the sp padding should be removed at each layer. Not sure the performance gap
-- [ ] **luffy/verl/verl/models/registry.py:21** - (sgm): HF may supported more than listed here, we should add more after testing
-- [ ] **luffy/verl/verl/models/transformers/llama.py:88** - These transpose are quite inefficient but Flash Attention requires the layout [batch_size, sequence_length, num_heads, head_dim]. We would need to refactor the KV cache
-- [ ] **luffy/verl/verl/protocol.py:114** - Implement batch dimension folding for efficient processing
-- [ ] **luffy/verl/verl/protocol.py:115** - Add validation for batch size compatibility
-- [ ] **luffy/verl/verl/protocol.py:116** - Handle edge cases where batch_size is not divisible by new_batch_size
-- [ ] **luffy/verl/verl/protocol.py:117** - Optimize memory usage during tensor reshaping
-- [ ] **luffy/verl/verl/protocol.py:118** - Add support for different tensor types and shapes
-- [ ] **luffy/verl/verl/protocol.py:131** - Implement batch dimension unfolding functionality
-- [ ] **luffy/verl/verl/protocol.py:132** - Add support for variable batch dimensions
-- [ ] **luffy/verl/verl/protocol.py:133** - Optimize tensor view operations for performance
-- [ ] **luffy/verl/verl/protocol.py:134** - Handle non-tensor batch data reshaping properly
-- [ ] **luffy/verl/verl/protocol.py:135** - Add error handling for invalid batch dimensions
-- [ ] **luffy/verl/verl/protocol.py:156** - (zhangchi.usc1992) add consistency check
-- [ ] **luffy/verl/verl/protocol.py:252** - we can actually lift this restriction if needed
-- [ ] **luffy/verl/verl/protocol.py:338** - (zhangchi.usc1992) whether to copy
-- [ ] **luffy/verl/verl/single_controller/ray/base.py:439** - create a class with customizable name
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/arg_utils.py:64** - (shengguangming): delete the unused args
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/arg_utils.py:147** - (woosuk): Support fine-grained seeds (e.g., seed per request).
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm.py:237** - (shengguangming): maybe we can hack the autoregressive logics without only apply post process for better performance
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm.py:241** - (sgm): we can optimize it by making the dataloader yield List[int] without padding.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm.py:257** - (shengguangming): can be optimzied by rewrite the Sampler._get_logprobs() logits
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm_engine_sp.py:99** - (woosuk): Print more configs in debug mode.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm_engine_sp.py:101** - currently is hfconfig
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm_engine_sp.py:112** - (shengguangming): maybe we can choose init here or from arguments
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm_engine_sp.py:145** - check get_lora_tokenizer func
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm_engine_sp.py:586** - check this input
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/llm_engine_sp.py:661** - we may not need to decode
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/model_loader.py:67** - (shengguangming): latest commit in vllm fix awq for this function and add load_weights
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/model_loader.py:96** - (pad to be divided by 4)
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/model_loader.py:224** - (zhuohan): Change the get_logits part to a separate stage.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/tokenizer.py:56** - (sgm): the lora tokenizer is also passed, but may be different
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/weight_loaders.py:62** - check megatron
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/weight_loaders.py:84** - need to implement a general way to deal with prefix
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/worker.py:109** - do not use cupy
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/worker.py:209** - (woosuk): Profile swapping overhead and optimize if needed.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/worker.py:291** - (shengguangming): maybe we should also flag the megatron is initialized
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:109** - (shengguangming): delete the unused args
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:192** - (woosuk): Support fine-grained seeds (e.g., seed per request).
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:257** - spec config
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/config.py:136** - for multimodal model
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm.py:268** - (shengguangming): maybe we can hack the autoregressive logics without only apply post process for better performance
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm.py:272** - (sgm): we can optimize it by making the dataloader yield List[int] without padding.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm.py:288** - (shengguangming): can be optimzied by rewrite the Sampler._get_logprobs() logits
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:128** - (woosuk): Print more configs in debug mode.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:130** - currently is hfconfig
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:143** - (shengguangming): maybe we can choose init here or from arguments
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:145** - check tokenizer class
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:153** - don't know what's the usage
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:228** - (sgm): add for verl but we may not tokenizer in Rollout
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:237** - check whether we should rebuild the CUDAGraph every iter when offload/load KVCache
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:67** - check megatron
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:254** - need to implement a general way to deal with prefix
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:272** - (shengguangming): latest commit in vllm fix awq for this function and add load_weights
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/model_loader.py:141** - (sgm): This is a hack, we need to register the load_weight() func for each model in vllm
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/model_loader.py:226** - (sgm): This is a hack, we need to register the load_weight() func for each model in vllm
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/model_runner.py:274** - (sgm): perform sampling on rank 0
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/parallel_state.py:236** - this will hang
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/parallel_state.py:245** - will hang when used with device mesh
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/parallel_state.py:247** - init using device mesh
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/spmd_gpu_executor.py:62** - (sgm): verl not support speculative decode now
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/spmd_gpu_executor.py:208** - (sgm): not implemented async executor yet
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/tokenizer.py:61** - (sgm): the lora tokenizer is also passed, but may be different
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/worker.py:30** - (sgm): check why vllm has similar file in vllm.model_executor.parallel_utils.parallel_state
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/worker.py:270** - (sgm): check whether need this
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:53** - (sgm): check this
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:54** - (sgm): check this
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:143** - (shengguangming): delete the unused args
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:226** - (woosuk): Support fine-grained seeds (e.g., seed per request).
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:366** - spec config
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/config.py:191** - check whether this is necessary
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm.py:148** - check usagecontext
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm.py:205** - (sgm): we can optimize it by making the dataloader yield List[int] without padding.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm.py:221** - (shengguangming): can be optimzied by rewrite the Sampler._get_logprobs() logits
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm_engine_sp.py:143** - (woosuk): Print more configs in debug mode.
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm_engine_sp.py:160** - (shengguangming): maybe we can choose init here or from arguments
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm_engine_sp.py:262** - (sgm): add for verl but we may not tokenizer in Rollout
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm_engine_sp.py:271** - check whether we should rebuild the CUDAGraph every iter when offload/load KVCache
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/megatron_weight_loaders.py:67** - check megatron
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/megatron_weight_loaders.py:254** - need to implement a general way to deal with prefix
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/megatron_weight_loaders.py:272** - (shengguangming): latest commit in vllm fix awq for this function and add load_weights
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/model_loader.py:152** - (sgm): This is a hack, we need to register the load_weight() func for each model in vllm
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/model_loader.py:239** - (sgm): This is a hack, we need to register the load_weight() func for each model in vllm
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/parallel_state.py:94** - (sgm): deviate from the v0.5.4, not pp now
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/parallel_state.py:138** - check why True is not work in Ray trainer
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/parallel_state.py:165** - check why True is not work in Ray trainer
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/parallel_state.py:177** - init using device mesh (not support hybrid engine now)
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/parallel_state.py:249** - check why True is not work in Ray trainer
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/parallel_state.py:253** - init using device mesh (not support hybrid engine now)
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/spmd_gpu_executor.py:65** - (sgm): verl not support speculative decode now
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/spmd_gpu_executor.py:243** - (sgm): not implemented async executor yet
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/tokenizer.py:61** - (sgm): the lora tokenizer is also passed, but may be different
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:29** - (sgm): check why vllm has similar file in vllm.model_executor.parallel_utils.parallel_state
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:84** - we don't need driver
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:103** - (sgm): set correct model runner class
-- [ ] **luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:301** - (sgm): check whether need this
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:77** - add checkpoint manager
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:140** - (zhangchi.usc1992):
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:159** - Implement model loading with proper initialization context
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:160** - Add support for different model types and configurations
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:161** - Implement memory-efficient model loading for large models
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:162** - Add model validation and compatibility checks
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:165** - Complete model loading implementation
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:166** - Add support for custom model architectures
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:167** - Implement proper dtype and attention configuration
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:170** - Implement gradient checkpointing configuration
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:171** - Add memory usage optimization strategies
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:172** - Configure mixed precision training settings
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:173** - Implement FSDP sharding and wrapping policies
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:174** - Add CPU offloading configuration for memory optimization
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:175** - Set up distributed training parameters properly
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:178** - Initialize FSDP wrapped model
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:301** - add a unified tracking
-- [ ] **luffy/verl/verl/trainer/fsdp_sft_trainer.py:318** - (zhangchi.usc1992) add back checkpoint manager. Currently, it blocks when uploading to hdfs. So very slow.
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:50** - Implement reward computation for different data sources
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:53** - Add support for parallel processing of reward computation
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:54** - Implement proper sequence decoding and validation
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:55** - Add thread-safe logging and debugging functionality
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:56** - Optimize memory usage for large batch processing
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:62** - Extract and validate prompt and response sequences
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:63** - Decode sequences to text format
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:64** - Apply appropriate reward function based on data source
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:65** - Handle edge cases and error conditions
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:70** - Implement batch-wise reward computation
-- [ ] **luffy/verl/verl/trainer/main_ppo.py:71** - Add proper error handling and validation
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:129** - add other ways to estimate advantages
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:207** - add response length
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:330** - support each role have individual ray_worker_group_cls,
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:379** - we have to make sure the batch size is divisible by the dp size
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:632** - check path
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:667** - from remote not implemented yet
-- [ ] **luffy/verl/verl/trainer/ppo/ray_trainer.py:880** - make a canonical logger that supports various backend
-- [ ] **luffy/verl/verl/utils/checkpoint/fsdp_checkpoint_manager.py:101** - shall we remove previous ckpt every save?
-- [ ] **luffy/verl/verl/utils/checkpoint/fsdp_checkpoint_manager.py:135** - address optimizer is None
-- [ ] **luffy/verl/verl/utils/hdfs_io.py:67** - (haibin.lin):
-- [ ] **luffy/verl/verl/utils/hdfs_io.py:102** - (haibin.lin):
-- [ ] **luffy/verl/verl/utils/megatron_utils.py:202** - (sgm): check how to disable megatron timers
-- [ ] **luffy/verl/verl/utils/model.py:164** - we can make this faster
-- [ ] **luffy/verl/verl/utils/model.py:272** - to find a better way to load mistral7b-rm lm_head
-- [ ] **luffy/verl/verl/utils/torch_functional.py:362** - add them back
-- [ ] **luffy/verl/verl/workers/actor/megatron_actor.py:158** - (zhangchi.usc1992): actually, this function should only return log_prob and this logic should be handled by user outside
-- [ ] **luffy/verl/verl/workers/actor/megatron_actor.py:225** - actually, we just need to control the sampling order.
-- [ ] **luffy/verl/verl/workers/actor/megatron_actor.py:301** - we may use the new schedule instead
-- [ ] **luffy/verl/verl/workers/critic/megatron_critic.py:176** - we may use the new schedule instead
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:88** - (sgm): support FSDP hybrid shard for larger model
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:117** - it seems that manual offload is slowly than FSDP offload
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:157** - (zhangchi.usc1992): 1. support create from random initialized model. 2. Support init with FSDP directly
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:225** - (zhangchi.usc1992, shengguangming) fix me. Current, auto_wrap_policy causes HFRollout to hang in Gemma
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:233** - add transformer policy
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:252** - add more optimizer args into config
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:278** - (sgm): support FSDP hybrid shard for larger model
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:289** - a sharding manager that do nothing?
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:416** - here, we should return all metrics
-- [ ] **luffy/verl/verl/workers/fsdp_workers.py:811** - (sgm): we may need to extract it to dp_reward_model.py
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:106** - (sgm): Currently, we only support reference model param offload
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:204** - add more optimizer args into config
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:338** - here, we should return all metrics
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:444** - (sgm): support critic model offload
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:478** - support vpp here
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:507** - add more optimizer args into config
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:667** - add more optimizer args into config
-- [ ] **luffy/verl/verl/workers/megatron_workers.py:720** - reward model use itself tokenizer instead of sft tokenizer
-- [ ] **luffy/verl/verl/workers/reward_model/megatron/reward_model.py:145** - (sgm): check why is bfloat16
-- [ ] **luffy/verl/verl/workers/reward_model/megatron/reward_model.py:192** - actually, we just need to control the sampling order.
-- [ ] **luffy/verl/verl/workers/reward_model/megatron/reward_model.py:233** - we may use the new schedule instead
-- [ ] **luffy/verl/verl/workers/rollout/hf_rollout.py:98** - filter out the seq with no answers like ds-chat
-- [ ] **luffy/verl/verl/workers/sharding_manager/fsdp_ulysses.py:49** - check how to set seed for each model
-- [ ] **luffy/verl/verl/workers/sharding_manager/fsdp_ulysses.py:56** - check how to set seed for each model
-- [ ] **luffy/verl/verl/workers/sharding_manager/fsdp_vllm.py:82** - offload FSDP model weights
-- [ ] **luffy/verl/verl/workers/sharding_manager/fsdp_vllm.py:113** - Current impl doesn't consider FSDP with torch micro-dp
-- [ ] **luffy/verl/verl/workers/sharding_manager/fsdp_vllm.py:122** - Current impl doesn't consider FSDP with torch micro-dp
-- [ ] **luffy/verl/verl/workers/sharding_manager/fsdp_vllm.py:130** - shall we build a micro_dp group for vllm when integrating with vLLM?
-- [ ] **luffy/verl/verl/workers/sharding_manager/megatron_vllm.py:76** - after binding to the memory buffer, we can load the checkpoint here
-- [ ] **luffy/verl/verl/workers/sharding_manager/megatron_vllm.py:253** - (sgm): this may not be true for FSDP -> vLLM
-- [ ] **luffy/verl/verl/workers/sharding_manager/megatron_vllm.py:323** - (zhangchi.usc1992) We can consider copy non-tp weight to another infer buffer.
-
-## 🤝 Contributing
-
-1. Pick a TODO item from the list above
-2. Implement the functionality
-3. Test your implementation
-4. Update this README when TODOs are completed
-
+IyBMVUZGWSBEZXZlbG9wbWVudCBSZXBvc2l0b3J5Cgo+IPCfmqcgKipEZXZl
+bG9wbWVudCBCcmFuY2gqKiAtIFRoaXMgaXMgdGhlIG1haW4gZGV2ZWxvcG1l
+bnQgcmVwb3NpdG9yeSBmb3IgTFVGRlkgKExlYXJuaW5nIHRvIFJlYXNvbiBV
+bmRlciBPZmbigJFQb2xpY3kgR3VpZGFuY2UpCgojIyBBYm91dCBMVUZGWQoK
+TFVGRlkgaXMgYSByZWluZm9yY2VtZW50IGxlYXJuaW5nIGZyYW1ld29yayB0
+aGF0IGJyaWRnZXMgdGhlIGdhcCBiZXR3ZWVuIHplcm8tUkwgYW5kIGltaXRh
+dGlvbiBsZWFybmluZyBieSBpbmNvcnBvcmF0aW5nIG9mZi1wb2xpY3kgcmVh
+c29uaW5nIHRyYWNlcyBpbnRvIHRoZSB0cmFpbmluZyBwcm9jZXNzLiBUaGlz
+IHJlcG9zaXRvcnkgY29udGFpbnMgdGhlIGNvcmUgaW1wbGVtZW50YXRpb24g
+YW5kIGRldmVsb3BtZW50IHdvcmsuCgojIyDwn5SnIERldmVsb3BtZW50IFN0
+YXR1cwoKVGhpcyByZXBvc2l0b3J5IGlzIHVuZGVyIGFjdGl2ZSBkZXZlbG9w
+bWVudC4gTWFueSBmZWF0dXJlcyBhcmUgY3VycmVudGx5IGJlaW5nIGltcGxl
+bWVudGVkIG9yIG5lZWQgcmVmYWN0b3JpbmcuCgojIyDwn5qAIFF1aWNrIFN0
+YXJ0CgrimqDvuI8gKipOb3RlKio6IFRoaXMgZGV2ZWxvcG1lbnQgdmVyc2lv
+biBoYXMgaW5jb21wbGV0ZSBpbXBsZW1lbnRhdGlvbnMuIE1hbnkgZmVhdHVy
+ZXMgYXJlIG1hcmtlZCBhcyBUT0RPIGFuZCBuZWVkIHRvIGJlIGNvbXBsZXRl
+ZCBiZWZvcmUgcHJvZHVjdGlvbiB1c2UuCgpgYGBiYXNoCiMgQ2xvbmUgdGhl
+IHJlcG9zaXRvcnkKZ2l0IGNsb25lIDxyZXBvc2l0b3J5LXVybD4KY2QgTFVG
+RlkKCiMgSW5zdGFsbCBkZXBlbmRlbmNpZXMKcGlwIGluc3RhbGwgLXIgbHVm
+ZnkvcmVxdWlyZW1lbnRzLnR4dAoKIyBOb3RlOiBTb21lIGZ1bmN0aW9uYWxp
+dHkgaXMgaW5jb21wbGV0ZSAtIGNoZWNrIFRPRE8gbGlzdCBiZWxvdyBmb3Ig
+ZGV0YWlscwpgYGAKCiMjIPCfk4EgUmVwb3NpdG9yeSBTdHJ1Y3R1cmUKCmBg
+YApMVUZGWS8K4pSc4pSA4pSAIGx1ZmZ5LyAgICAgICAgICAgICAgICAgIyBD
+b3JlIGZyYW1ld29yawrilIIgICDilJzilIDilIAgZGVlcHNjYWxlci8gICAg
+ICAgICMgU2NhbGluZyB1dGlsaXRpZXMgKOKaoO+4jyBBUEkgaW50ZWdyYXRp
+b24gbmVlZGVkKQrilIIgICDilJzilIDilIAgdmVybC8gICAgICAgICAgICAg
+ICMgUkwgdHJhaW5pbmcgY29tcG9uZW50cyAo4pqg77iPIFNvbWUgZmVhdHVy
+ZXMgaW5jb21wbGV0ZSkK4pSCICAg4pSU4pSA4pSAIC4uLgrilJzilIDilIAg
+ZGF0YS8gICAgICAgICAgICAgICAgICAjIFRyYWluaW5nIGRhdGEgYW5kIHNj
+cmlwdHMK4pSc4pSA4pSAIGV2YWxfc2NyaXB0cy8gICAgICAgICAgIyBFdmFs
+dWF0aW9uIHV0aWxpdGllcwrilJzilIDilIAgZXhwX3NjcmlwdHMvICAgICAg
+ICAgICAjIEV4cGVyaW1lbnQgc2NyaXB0cwrilJTilIDilIAgUkVBRE1FLm1k
+ICAgICAgICAgICAgICAjIFRoaXMgZmlsZQpgYGAKCiMjIOKaoO+4jyBEZXZl
+bG9wbWVudCBOb3RlcwoKLSBUaGlzIGlzIGEgKipkZXZlbG9wbWVudCB2ZXJz
+aW9uKiogd2l0aCBpbmNvbXBsZXRlIGltcGxlbWVudGF0aW9ucwotIE1hbnkg
+ZnVuY3Rpb25zIGNvbnRhaW4gVE9ETyBtYXJrZXJzIGluZGljYXRpbmcgcGVu
+ZGluZyB3b3JrCi0gQVBJIGludGVncmF0aW9ucyAoT3BlbkFJLCBHZW1pbmkp
+IGFyZSBjdXJyZW50bHkgcGxhY2Vob2xkZXIgaW1wbGVtZW50YXRpb25zCi0g
+RlNEUCBhbmQgZGlzdHJpYnV0ZWQgdHJhaW5pbmcgZmVhdHVyZXMgbmVlZCBj
+b21wbGV0aW9uCgoKIyMjIPCflLQgSGlnaCBQcmlvcml0eSBUT0RPcwoKLSAq
+KkFQSSBJbnRlZ3JhdGlvbioqOiBPcGVuQUkgYW5kIEdlbWluaSBBUEkgaW1w
+bGVtZW50YXRpb25zIG5lZWQgY29tcGxldGlvbgotICoqUmV3YXJkIFN5c3Rl
+bSoqOiBQYXJhbGxlbCBwcm9jZXNzaW5nIGFuZCB2YWxpZGF0aW9uIGZvciBy
+ZXdhcmQgY29tcHV0YXRpb24gIAotICoqRlNEUCBUcmFpbmluZyoqOiBNb2Rl
+bCBsb2FkaW5nIGFuZCBkaXN0cmlidXRlZCB0cmFpbmluZyBzZXR1cAotICoq
+RGF0YSBQcm9jZXNzaW5nKio6IEJhdGNoIGRpbWVuc2lvbiBvcGVyYXRpb25z
+IGFuZCB0ZW5zb3IgcmVzaGFwaW5nCgojIyMg8J+TnSBDb21wbGV0ZSBUT0RP
+IExpc3QKCi0gWyBdICoqbHVmZnkvZGVlcHNjYWxlci91dGlscy5weTo0NSoq
+IC0gSW1wbGVtZW50IE9wZW5BSSBBUEkgY2xpZW50IGluaXRpYWxpemF0aW9u
+Ci0gWyBdICoqbHVmZnkvZGVlcHNjYWxlci91dGlscy5weTo0NioqIC0gQWRk
+IHByb3BlciBhdXRoZW50aWNhdGlvbiBoYW5kbGluZwotIFsgXSAqKmx1ZmZ5
+L2RlZXBzY2FsZXIvdXRpbHMucHk6NDcqKiAtIEltcGxlbWVudCBleHBvbmVu
+dGlhbCBiYWNrb2ZmIHJldHJ5IGxvZ2ljIGZvciByYXRlIGxpbWl0cwotIFsg
+XSAqKmx1ZmZ5L2RlZXBzY2FsZXIvdXRpbHMucHk6NDgqKiAtIEFkZCBjb21w
+cmVoZW5zaXZlIGVycm9yIGhhbmRsaW5nIGZvciBkaWZmZXJlbnQgQVBJIGVy
+cm9ycwotIFsgXSAqKmx1ZmZ5L2RlZXBzY2FsZXIvdXRpbHMucHk6NDkqKiAt
+IEltcGxlbWVudCByZXNwb25zZSBwYXJzaW5nIGFuZCB2YWxpZGF0aW9uCi0g
+- [ ] **luffy/test.py:1590** - # TODO: add smaller page sizes when https://github.com/Dao-AILab/flash-attention/pull/824 is merged
+IyBMVUZGWSBEZXZlbG9wbWVudCBSZXBvc2l0b3J5Cgo+IPCfmqcgKipEZXZl
+bG9wbWVudCBCcmFuY2gqKiAtIFRoaXMgaXMgdGhlIG1haW4gZGV2ZWxvcG1l
+bnQgcmVwb3NpdG9yeSBmb3IgTFVGRlkgKExlYXJuaW5nIHRvIFJlYXNvbiBV
+bmRlciBPZmbigJFQb2xpY3kgR3VpZGFuY2UpCgojIyBBYm91dCBMVUZGWQoK
+TFVGRlkgaXMgYSByZWluZm9yY2VtZW50IGxlYXJuaW5nIGZyYW1ld29yayB0
+aGF0IGJyaWRnZXMgdGhlIGdhcCBiZXR3ZWVuIHplcm8tUkwgYW5kIGltaXRh
+dGlvbiBsZWFybmluZyBieSBpbmNvcnBvcmF0aW5nIG9mZi1wb2xpY3kgcmVh
+c29uaW5nIHRyYWNlcyBpbnRvIHRoZSB0cmFpbmluZyBwcm9jZXNzLiBUaGlz
+IHJlcG9zaXRvcnkgY29udGFpbnMgdGhlIGNvcmUgaW1wbGVtZW50YXRpb24g
+YW5kIGRldmVsb3BtZW50IHdvcmsuCgojIyDwn5SnIERldmVsb3BtZW50IFN0
+YXR1cwoKVGhpcyByZXBvc2l0b3J5IGlzIHVuZGVyIGFjdGl2ZSBkZXZlbG9w
+bWVudC4gTWFueSBmZWF0dXJlcyBhcmUgY3VycmVudGx5IGJlaW5nIGltcGxl
+bWVudGVkIG9yIG5lZWQgcmVmYWN0b3JpbmcuCgojIyDwn5qAIFF1aWNrIFN0
+YXJ0CgrimqDvuI8gKipOb3RlKio6IFRoaXMgZGV2ZWxvcG1lbnQgdmVyc2lv
+biBoYXMgaW5jb21wbGV0ZSBpbXBsZW1lbnRhdGlvbnMuIE1hbnkgZmVhdHVy
+ZXMgYXJlIG1hcmtlZCBhcyBUT0RPIGFuZCBuZWVkIHRvIGJlIGNvbXBsZXRl
+ZCBiZWZvcmUgcHJvZHVjdGlvbiB1c2UuCgpgYGBiYXNoCiMgQ2xvbmUgdGhl
+IHJlcG9zaXRvcnkKZ2l0IGNsb25lIDxyZXBvc2l0b3J5LXVybD4KY2QgTFVG
+RlkKCiMgSW5zdGFsbCBkZXBlbmRlbmNpZXMKcGlwIGluc3RhbGwgLXIgbHVm
+ZnkvcmVxdWlyZW1lbnRzLnR4dAoKIyBOb3RlOiBTb21lIGZ1bmN0aW9uYWxp
+dHkgaXMgaW5jb21wbGV0ZSAtIGNoZWNrIFRPRE8gbGlzdCBiZWxvdyBmb3Ig
+ZGV0YWlscwpgYGAKCiMjIPCfk4EgUmVwb3NpdG9yeSBTdHJ1Y3R1cmUKCmBg
+YApMVUZGWS8K4pSc4pSA4pSAIGx1ZmZ5LyAgICAgICAgICAgICAgICAgIyBD
+b3JlIGZyYW1ld29yawrilIIgICDilJzilIDilIAgZGVlcHNjYWxlci8gICAg
+ICAgICMgU2NhbGluZyB1dGlsaXRpZXMgKOKaoO+4jyBBUEkgaW50ZWdyYXRp
+b24gbmVlZGVkKQrilIIgICDilJzilIDilIAgdmVybC8gICAgICAgICAgICAg
+ICMgUkwgdHJhaW5pbmcgY29tcG9uZW50cyAo4pqg77iPIFNvbWUgZmVhdHVy
+ZXMgaW5jb21wbGV0ZSkK4pSCICAg4pSU4pSA4pSAIC4uLgrilJzilIDilIAg
+ZGF0YS8gICAgICAgICAgICAgICAgICAjIFRyYWluaW5nIGRhdGEgYW5kIHNj
+cmlwdHMK4pSc4pSA4pSAIGV2YWxfc2NyaXB0cy8gICAgICAgICAgIyBFdmFs
+dWF0aW9uIHV0aWxpdGllcwrilJzilIDilIAgZXhwX3NjcmlwdHMvICAgICAg
+ICAgICAjIEV4cGVyaW1lbnQgc2NyaXB0cwrilJTilIDilIAgUkVBRE1FLm1k
+ICAgICAgICAgICAgICAjIFRoaXMgZmlsZQpgYGAKCiMjIOKaoO+4jyBEZXZl
+bG9wbWVudCBOb3RlcwoKLSBUaGlzIGlzIGEgKipkZXZlbG9wbWVudCB2ZXJz
+aW9uKiogd2l0aCBpbmNvbXBsZXRlIGltcGxlbWVudGF0aW9ucwotIE1hbnkg
+ZnVuY3Rpb25zIGNvbnRhaW4gVE9ETyBtYXJrZXJzIGluZGljYXRpbmcgcGVu
+ZGluZyB3b3JrCi0gQVBJIGludGVncmF0aW9ucyAoT3BlbkFJLCBHZW1pbmkp
+IGFyZSBjdXJyZW50bHkgcGxhY2Vob2xkZXIgaW1wbGVtZW50YXRpb25zCi0g
+RlNEUCBhbmQgZGlzdHJpYnV0ZWQgdHJhaW5pbmcgZmVhdHVyZXMgbmVlZCBj
+b21wbGV0aW9uCgoKIyMjIPCflLQgSGlnaCBQcmlvcml0eSBUT0RPcwoKLSAq
+KkFQSSBJbnRlZ3JhdGlvbioqOiBPcGVuQUkgYW5kIEdlbWluaSBBUEkgaW1w
+bGVtZW50YXRpb25zIG5lZWQgY29tcGxldGlvbgotICoqUmV3YXJkIFN5c3Rl
+bSoqOiBQYXJhbGxlbCBwcm9jZXNzaW5nIGFuZCB2YWxpZGF0aW9uIGZvciBy
+ZXdhcmQgY29tcHV0YXRpb24gIAotICoqRlNEUCBUcmFpbmluZyoqOiBNb2Rl
+bCBsb2FkaW5nIGFuZCBkaXN0cmlidXRlZCB0cmFpbmluZyBzZXR1cAotICoq
+RGF0YSBQcm9jZXNzaW5nKio6IEJhdGNoIGRpbWVuc2lvbiBvcGVyYXRpb25z
+IGFuZCB0ZW5zb3IgcmVzaGFwaW5nCgojIyMg8J+TnSBDb21wbGV0ZSBUT0RP
+IExpc3QKCi0gWyBdICoqbHVmZnkvZGVlcHNjYWxlci91dGlscy5weTo0NSoq
+IC0gSW1wbGVtZW50IE9wZW5BSSBBUEkgY2xpZW50IGluaXRpYWxpemF0aW9u
+Ci0gWyBdICoqbHVmZnkvZGVlcHNjYWxlci91dGlscy5weTo0NioqIC0gQWRk
+IHByb3BlciBhdXRoZW50aWNhdGlvbiBoYW5kbGluZwotIFsgXSAqKmx1ZmZ5
+L2RlZXBzY2FsZXIvdXRpbHMucHk6NDcqKiAtIEltcGxlbWVudCBleHBvbmVu
+dGlhbCBiYWNrb2ZmIHJldHJ5IGxvZ2ljIGZvciByYXRlIGxpbWl0cwotIFsg
+XSAqKmx1ZmZ5L2RlZXBzY2FsZXIvdXRpbHMucHk6NDgqKiAtIEFkZCBjb21w
+cmVoZW5zaXZlIGVycm9yIGhhbmRsaW5nIGZvciBkaWZmZXJlbnQgQVBJIGVy
+cm9ycwotIFsgXSAqKmx1ZmZ5L2RlZXBzY2FsZXIvdXRpbHMucHk6NDkqKiAt
+IEltcGxlbWVudCByZXNwb25zZSBwYXJzaW5nIGFuZCB2YWxpZGF0aW9uCi0g
+WyBdICoqbHVmZnkvZGVlcHNjYWxlci91dGlscy5weTo1MCoqIC0gQWRkIGxv
+Z2dpbmcgZm9yIEFQSSBjYWxscyBhbmQgZXJyb3JzCi0gWyBdICoqbHVmZnkv
+ZGVlcHNjYWxlci91dGlscy5weTo1MSoqIC0gU3VwcG9ydCBiYXRjaCBwcm9j
+ZXNzaW5nIGZvciBtdWx0aXBsZSBwcm9tcHRzCi0gWyBdICoqbHVmZnkvZGVl
+cHNjYWxlci91dGlscy5weTo1MioqIC0gQWRkIHRpbWVvdXQgY29uZmlndXJh
+dGlvbiBmb3IgQVBJIGNhbGxzCi0gWyBdICoqbHVmZnkvZGVlcHNjYWxlci91
+dGlscy5weTo4OCoqIC0gSW1wbGVtZW50IFZlcnRleCBBSSBpbml0aWFsaXph
+dGlvbiBhbmQgYXV0aGVudGljYXRpb24KLSBbIF0gKipsdWZmeS9kZWVwc2Nh
+bGVyL3V0aWxzLnB5Ojg5KiogLSBDb25maWd1cmUgc2FmZXR5IHNldHRpbmdz
+IGZvciBjb250ZW50IGdlbmVyYXRpb24KLSBbIF0gKipsdWZmeS9kZWVwc2Nh
+bGVyL3V0aWxzLnB5OjkwKiogLSBTZXQgdXAgR2VuZXJhdGl2ZU1vZGVsIHdp
+dGggcHJvcGVyIHN5c3RlbSBpbnN0cnVjdGlvbnMKLSBbIF0gKipsdWZmeS9k
+ZWVwc2NhbGVyL3V0aWxzLnB5OjkxKiogLSBJbXBsZW1lbnQgcmV0cnkgbG9n
+aWMgd2l0aCBleHBvbmVudGlhbCBiYWNrb2ZmCi0gWyBdICoqbHVmZnkvZGVl
+cHNjYWxlci91dGlscy5weTo5MioqIC0gQWRkIGNvbXByZWhlbnNpdmUgZXJy
+b3IgaGFuZGxpbmcgZm9yIEFQSSBhY2Nlc3MgaXNzdWVzCi0gWyBdICoqbHVm
+ZnkvZGVlcHNjYWxlci91dGlscy5weTo5MyoqIC0gSGFuZGxlIHJhdGUgbGlt
+aXRpbmcgYW5kIHF1b3RhIG1hbmFnZW1lbnQKLSBbIF0gKipsdWZmeS9kZWVw
+c2NhbGVyL3V0aWxzLnB5Ojk0KiogLSBJbXBsZW1lbnQgcmVzcG9uc2UgdmFs
+aWRhdGlvbiBhbmQgdGV4dCBleHRyYWN0aW9uCi0gWyBdICoqbHVmZnkvZGVl
+cHNjYWxlci91dGlscy5weTo5NSoqIC0gQWRkIHN1cHBvcnQgZm9yIGRpZmZl
+cmVudCBnZW5lcmF0aW9uIGNvbmZpZ3VyYXRpb25zCi0gWyBdICoqbHVmZnkv
+dGVzdC5weToxNTkwKiogLSBhZGQgc21hbGxlciBwYWdlIHNpemVzIHdoZW4g
+aHR0cHM6Ly9naXRodWIuY29tL0Rhby1BSUxhYi9mbGFzaC1hdHRlbnRpb24v
+cHVsbC84MjQgaXMgbWVyZ2VkCi0gWyBdICoqbHVmZnkvdmVybC9leGFtcGxl
+cy9zcGxpdF9wbGFjZW1lbnQvc3BsaXRfbW9ua2V5X3BhdGNoLnB5OjE0MSoq
+IC0gbWFrZSBhIGNhbm9uaWNhbCBsb2dnZXIgdGhhdCBzdXBwb3J0cyB2YXJp
+b3VzIGJhY2tlbmQKLSBbIF0gKipsdWZmeS92ZXJsL3Rlc3RzL2UyZS9jaGVj
+a19yZXN1bHRzLnB5OjIxKiogLSB0aGlzIGZ1bmN0aW9uIG5lZWRzIGVycm9y
+IGhhbmRsaW5nCi0gWyBdICoqbHVmZnkvdmVybC90ZXN0cy9tb2RlbC90ZXN0
+X3RyYW5zZm9ybWVyLnB5OjIyKiogLSAoc2dtKTogYWRkIG1vcmUgbW9kZWxz
+IGZvciB0ZXN0Ci0gWyBdICoqbHVmZnkvdmVybC90ZXN0cy9tb2RlbC90ZXN0
+X3RyYW5zZm9ybWVyLnB5OjUwKiogLSAoc2dtKTogd2UgY2FuIGNvbnN0cnVj
+dCB0aGUgcG9zaXRpb25faWRzX3JtcGFkIGhlcmUKLSBbIF0gKipsdWZmeS92
+ZXJsL3Rlc3RzL21vZGVsL3Rlc3RfdHJhbnNmb3JtZXIucHk6MTExKiogLSAo
+c2dtKTogd2UgY2FuIGNvbnN0cnVjdCB0aGUgcG9zaXRpb25faWRzX3JtcGFk
+IGhlcmUKLSBbIF0gKipsdWZmeS92ZXJsL3Rlc3RzL21vZGVsL3Rlc3RfdHJh
+bnNmb3JtZXJzX3VseXNzZXMucHk6MzQqKiAtIChzZ20pOiBhZGQgbW9yZSBt
+b2RlbHMgZm9yIHRlc3QKLSBbIF0gKipsdWZmeS92ZXJsL3Rlc3RzL21vZGVs
+L3Rlc3RfdHJhbnNmb3JtZXJzX3VseXNzZXMucHk6ODEqKiAtIChzZ20pOiB3
+ZSBjYW4gY29uc3RydWN0IHRoZSBwb3NpdGlvbl9pZHNfcm1wYWQgaGVyZQot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdGVzdHMvbW9kZWwvdGVzdF90cmFuc2Zvcm1l
+cnNfdWx5c3Nlcy5weToxNTkqKiAtIChzZ20pOiB3ZSBjYW4gY29uc3RydWN0
+IHRoZSBwb3NpdGlvbl9pZHNfcm1wYWQgaGVyZQotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdGVzdHMvcmF5L3Rlc3RfaGlnaF9sZXZlbF9zY2hlZHVsaW5nX2FwaS5w
+eToyNSoqIC0gcGFzcyAqYXJncyBhbmQgKiprd2FyZ3MgaXMgYnVnIHByb25l
+IGFuZCBub3QgdmVyeSBjb252aW5jaW5nCi0gWyBdICoqbHVmZnkvdmVybC90
+ZXN0cy9yYXkvdGVzdF93b3JrZXJfZ3JvdXBfYmFzaWNzLnB5OjQzKiogLSBw
+YXNzICphcmdzIGFuZCAqKmt3YXJncyBpcyBidWcgcHJvbmUgYW5kIG5vdCB2
+ZXJ5IGNvbnZpbmNpbmcKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvbWl4X3Ny
+Yy9taXhfZnNkcF93b3JrZXIucHk6NTQqKiAtIChzZ20pOiBzdXBwb3J0IEZT
+RFAgaHlicmlkIHNoYXJkIGZvciBsYXJnZXIgbW9kZWwKLSBbIF0gKipsdWZm
+eS92ZXJsL3ZlcmwvbWl4X3NyYy9taXhfZnNkcF93b3JrZXIucHk6ODMqKiAt
+IGl0IHNlZW1zIHRoYXQgbWFudWFsIG9mZmxvYWQgaXMgc2xvd2x5IHRoYW4g
+RlNEUCBvZmZsb2FkCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL21peF9zcmMv
+bWl4X2ZzZHBfd29ya2VyLnB5OjEyMyoqIC0gKHpoYW5nY2hpLnVzYzE5OTIp
+OiAxLiBzdXBwb3J0IGNyZWF0ZSBmcm9tIHJhbmRvbSBpbml0aWFsaXplZCBt
+b2RlbC4gMi4gU3VwcG9ydCBpbml0IHdpdGggRlNEUCBkaXJlY3RseQotIFsg
+XSAqKmx1ZmZ5L3ZlcmwvdmVybC9taXhfc3JjL21peF9mc2RwX3dvcmtlci5w
+eToxOTkqKiAtICh6aGFuZ2NoaS51c2MxOTkyLCBzaGVuZ2d1YW5nbWluZykg
+Zml4IG1lLiBDdXJyZW50LCBhdXRvX3dyYXBfcG9saWN5IGNhdXNlcyBIRlJv
+bGxvdXQgdG8gaGFuZyBpbiBHZW1tYQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVy
+bC9taXhfc3JjL21peF9mc2RwX3dvcmtlci5weToyMDcqKiAtIGFkZCB0cmFu
+c2Zvcm1lciBwb2xpY3kKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvbWl4X3Ny
+Yy9taXhfZnNkcF93b3JrZXIucHk6MjI2KiogLSBhZGQgbW9yZSBvcHRpbWl6
+ZXIgYXJncyBpbnRvIGNvbmZpZwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9t
+aXhfc3JjL21peF9mc2RwX3dvcmtlci5weToyNTIqKiAtIChzZ20pOiBzdXBw
+b3J0IEZTRFAgaHlicmlkIHNoYXJkIGZvciBsYXJnZXIgbW9kZWwKLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvbWl4X3NyYy9taXhfZnNkcF93b3JrZXIucHk6
+MjYzKiogLSBhIHNoYXJkaW5nIG1hbmFnZXIgdGhhdCBkbyBub3RoaW5nPwot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9taXhfc3JjL21peF9mc2RwX3dvcmtl
+ci5weTozOTEqKiAtIGhlcmUsIHdlIHNob3VsZCByZXR1cm4gYWxsIG1ldHJp
+Y3MKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvbWl4X3NyYy9taXhfZnNkcF93
+b3JrZXIucHk6NTE3KiogLSBzdXBwb3J0IERDUCBhbmQgc2F2ZSBzaGFyZGVk
+IGNoZWNrcG9pbnRzCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL21peF9zcmMv
+bWl4X3RyYWluZXIucHk6OTAqKiAtIGFkZCBvdGhlciB3YXlzIHRvIGVzdGlt
+YXRlIGFkdmFudGFnZXMKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvbWl4X3Ny
+Yy9taXhfdHJhaW5lci5weToxNjgqKiAtIHN1cHBvcnQgZWFjaCByb2xlIGhh
+dmUgaW5kaXZpZHVhbCByYXlfd29ya2VyX2dyb3VwX2NscywKLSBbIF0gKips
+dWZmeS92ZXJsL3ZlcmwvbWl4X3NyYy9taXhfdHJhaW5lci5weToyOTMqKiAt
+IHdlIGhhdmUgdG8gbWFrZSBzdXJlIHRoZSBiYXRjaCBzaXplIGlzIGRpdmlz
+aWJsZSBieSB0aGUgZHAgc2l6ZQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9t
+aXhfc3JjL21peF90cmFpbmVyLnB5OjU5OSoqIC0gbWFrZSBhIGNhbm9uaWNh
+bCBsb2dnZXIgdGhhdCBzdXBwb3J0cyB2YXJpb3VzIGJhY2tlbmQKLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvbWl4X3NyYy9taXhfdHJhaW5lci5weTo2Mzcq
+KiAtIGFkZCByZXNwb25zZSBsZW5ndGgKLSBbIF0gKipsdWZmeS92ZXJsL3Zl
+cmwvbWl4X3NyYy9taXhfdHJhaW5lcl9hY2NfcmViYXRjaC5weTo2MyoqIC0g
+d2UgaGF2ZSB0byBtYWtlIHN1cmUgdGhlIGJhdGNoIHNpemUgaXMgZGl2aXNp
+YmxlIGJ5IHRoZSBkcCBzaXplCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL21p
+eF9zcmMvbWl4X3RyYWluZXJfYWNjX3JlYmF0Y2gucHk6NDM3KiogLSBtYWtl
+IGEgY2Fub25pY2FsIGxvZ2dlciB0aGF0IHN1cHBvcnRzIHZhcmlvdXMgYmFj
+a2VuZAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9taXhfc3JjL21peF90cmFp
+bmVyX2FjY19yZWJhdGNoLnB5OjU5MioqIC0gY2hlY2sgcGF0aAotIFsgXSAq
+Kmx1ZmZ5L3ZlcmwvdmVybC9taXhfc3JjL21peF90cmFpbmVyX2FjY19yZWJh
+dGNoLnB5OjYyOCoqIC0gZnJvbSByZW1vdGUgbm90IGltcGxlbWVudGVkIHll
+dAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9tb2RlbHMvbGxhbWEvbWVnYXRy
+b24vbGF5ZXJzL3BhcmFsbGVsX2F0dGVudGlvbi5weTozODAqKiAtIGxsYW1h
+IGRvZXMgbm90IGhhdmUgZHJvcG91dCBpbiB0aGUgY29uZmlnPz8KLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvbW9kZWxzL2xsYW1hL21lZ2F0cm9uL2xheWVy
+cy9wYXJhbGxlbF9kZWNvZGVyLnB5Ojc4KiogLSBhZGQgc2VxdWVuY2UgcGFy
+YWxsZWwgb3BlcmF0b3IgcmVkdWNlX3NjYXR0ZXIgaGVyZQotIFsgXSAqKmx1
+ZmZ5L3ZlcmwvdmVybC9tb2RlbHMvbGxhbWEvbWVnYXRyb24vbGF5ZXJzL3Bh
+cmFsbGVsX2RlY29kZXIucHk6ODYqKiAtIGFkZCBzZXF1ZW5jZSBwYXJhbGxl
+bCBvcGVyYXRvciBhbGxfZ2F0aGVyIGhlcmUKLSBbIF0gKipsdWZmeS92ZXJs
+L3ZlcmwvbW9kZWxzL2xsYW1hL21lZ2F0cm9uL2xheWVycy9wYXJhbGxlbF9k
+ZWNvZGVyLnB5OjkwKiogLSBhZGQgc2VxdWVuY2UgcGFyYWxsZWwgb3BlcmF0
+b3IgcmVkdWNlX3NjYXR0ZXIgaGVyZQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVy
+bC9tb2RlbHMvbGxhbWEvbWVnYXRyb24vbW9kZWxpbmdfbGxhbWFfbWVnYXRy
+b24ucHk6MzMwKiogLSBmb3IgYmV0dGVyIHBlcmZvcm1hbmNlLCB0aGUgc3Ag
+cGFkZGluZyBzaG91bGQgYmUgcmVtb3ZlZCBhdCBlYWNoIGxheWVyLiBOb3Qg
+c3VyZSB0aGUgcGVyZm9ybWFuY2UgZ2FwCi0gWyBdICoqbHVmZnkvdmVybC92
+ZXJsL21vZGVscy9sbGFtYS9tZWdhdHJvbi9tb2RlbGluZ19sbGFtYV9tZWdh
+dHJvbi5weTo1ODgqKiAtIGZvciBiZXR0ZXIgcGVyZm9ybWFuY2UsIHRoZSBz
+cCBwYWRkaW5nIHNob3VsZCBiZSByZW1vdmVkIGF0IGVhY2ggbGF5ZXIuIE5v
+dCBzdXJlIHRoZSBwZXJmb3JtYW5jZSBnYXAKLSBbIF0gKipsdWZmeS92ZXJs
+L3ZlcmwvbW9kZWxzL3JlZ2lzdHJ5LnB5OjIxKiogLSAoc2dtKTogSEYgbWF5
+IHN1cHBvcnRlZCBtb3JlIHRoYW4gbGlzdGVkIGhlcmUsIHdlIHNob3VsZCBh
+ZGQgbW9yZSBhZnRlciB0ZXN0aW5nCi0gWyBdICoqbHVmZnkvdmVybC92ZXJs
+L21vZGVscy90cmFuc2Zvcm1lcnMvbGxhbWEucHk6ODgqKiAtIFRoZXNlIHRy
+YW5zcG9zZSBhcmUgcXVpdGUgaW5lZmZpY2llbnQgYnV0IEZsYXNoIEF0dGVu
+dGlvbiByZXF1aXJlcyB0aGUgbGF5b3V0IFtiYXRjaF9zaXplLCBzZXF1ZW5j
+ZV9sZW5ndGgsIG51bV9oZWFkcywgaGVhZF9kaW1dLiBXZSB3b3VsZCBuZWVk
+IHRvIHJlZmFjdG9yIHRoZSBLViBjYWNoZQotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC9wcm90b2NvbC5weToxMTQqKiAtIEltcGxlbWVudCBiYXRjaCBkaW1l
+bnNpb24gZm9sZGluZyBmb3IgZWZmaWNpZW50IHByb2Nlc3NpbmcKLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvcHJvdG9jb2wucHk6MTE1KiogLSBBZGQgdmFs
+aWRhdGlvbiBmb3IgYmF0Y2ggc2l6ZSBjb21wYXRpYmlsaXR5Ci0gWyBdICoq
+bHVmZnkvdmVybC92ZXJsL3Byb3RvY29sLnB5OjExNioqIC0gSGFuZGxlIGVk
+Z2UgY2FzZXMgd2hlcmUgYmF0Y2hfc2l6ZSBpcyBub3QgZGl2aXNpYmxlIGJ5
+IG5ld19iYXRjaF9zaXplCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Byb3Rv
+Y29sLnB5OjExNyoqIC0gT3B0aW1pemUgbWVtb3J5IHVzYWdlIGR1cmluZyB0
+ZW5zb3IgcmVzaGFwaW5nCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Byb3Rv
+Y29sLnB5OjExOCoqIC0gQWRkIHN1cHBvcnQgZm9yIGRpZmZlcmVudCB0ZW5z
+b3IgdHlwZXMgYW5kIHNoYXBlcwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9w
+cm90b2NvbC5weToxMzEqKiAtIEltcGxlbWVudCBiYXRjaCBkaW1lbnNpb24g
+dW5mb2xkaW5nIGZ1bmN0aW9uYWxpdHkKLSBbIF0gKipsdWZmeS92ZXJsL3Zl
+cmwvcHJvdG9jb2wucHk6MTMyKiogLSBBZGQgc3VwcG9ydCBmb3IgdmFyaWFi
+bGUgYmF0Y2ggZGltZW5zaW9ucwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC9w
+cm90b2NvbC5weToxMzMqKiAtIE9wdGltaXplIHRlbnNvciB2aWV3IG9wZXJh
+dGlvbnMgZm9yIHBlcmZvcm1hbmNlCi0gWyBdICoqbHVmZnkvdmVybC92ZXJs
+L3Byb3RvY29sLnB5OjEzNCoqIC0gSGFuZGxlIG5vbi10ZW5zb3IgYmF0Y2gg
+ZGF0YSByZXNoYXBpbmcgcHJvcGVybHkKLSBbIF0gKipsdWZmeS92ZXJsL3Zl
+cmwvcHJvdG9jb2wucHk6MTM1KiogLSBBZGQgZXJyb3IgaGFuZGxpbmcgZm9y
+IGludmFsaWQgYmF0Y2ggZGltZW5zaW9ucwotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC9wcm90b2NvbC5weToxNTYqKiAtICh6aGFuZ2NoaS51c2MxOTkyKSBh
+ZGQgY29uc2lzdGVuY3kgY2hlY2sKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+cHJvdG9jb2wucHk6MjUyKiogLSB3ZSBjYW4gYWN0dWFsbHkgbGlmdCB0aGlz
+IHJlc3RyaWN0aW9uIGlmIG5lZWRlZAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVy
+bC9wcm90b2NvbC5weTozMzgqKiAtICh6aGFuZ2NoaS51c2MxOTkyKSB3aGV0
+aGVyIHRvIGNvcHkKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwvc2luZ2xlX2Nv
+bnRyb2xsZXIvcmF5L2Jhc2UucHk6NDM5KiogLSBjcmVhdGUgYSBjbGFzcyB3
+aXRoIGN1c3RvbWl6YWJsZSBuYW1lCi0gWyBdICoqbHVmZnkvdmVybC92ZXJs
+L3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfM18xL2FyZ191dGlscy5weTo2
+NCoqIC0gKHNoZW5nZ3VhbmdtaW5nKTogZGVsZXRlIHRoZSB1bnVzZWQgYXJn
+cwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3Zs
+bG1fdl8wXzNfMS9hcmdfdXRpbHMucHk6MTQ3KiogLSAod29vc3VrKTogU3Vw
+cG9ydCBmaW5lLWdyYWluZWQgc2VlZHMgKGUuZy4sIHNlZWQgcGVyIHJlcXVl
+c3QpLgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxt
+L3ZsbG1fdl8wXzNfMS9sbG0ucHk6MjM3KiogLSAoc2hlbmdndWFuZ21pbmcp
+OiBtYXliZSB3ZSBjYW4gaGFjayB0aGUgYXV0b3JlZ3Jlc3NpdmUgbG9naWNz
+IHdpdGhvdXQgb25seSBhcHBseSBwb3N0IHByb2Nlc3MgZm9yIGJldHRlciBw
+ZXJmb3JtYW5jZQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0
+eS92bGxtL3ZsbG1fdl8wXzNfMS9sbG0ucHk6MjQxKiogLSAoc2dtKTogd2Ug
+Y2FuIG9wdGltaXplIGl0IGJ5IG1ha2luZyB0aGUgZGF0YWxvYWRlciB5aWVs
+ZCBMaXN0W2ludF0gd2l0aG91dCBwYWRkaW5nLgotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzNfMS9sbG0ucHk6
+MjU3KiogLSAoc2hlbmdndWFuZ21pbmcpOiBjYW4gYmUgb3B0aW16aWVkIGJ5
+IHJld3JpdGUgdGhlIFNhbXBsZXIuX2dldF9sb2dwcm9icygpIGxvZ2l0cwot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1f
+dl8wXzNfMS9sbG1fZW5naW5lX3NwLnB5Ojk5KiogLSAod29vc3VrKTogUHJp
+bnQgbW9yZSBjb25maWdzIGluIGRlYnVnIG1vZGUuCi0gWyBdICoqbHVmZnkv
+dmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfM18xL2xsbV9l
+bmdpbmVfc3AucHk6MTAxKiogLSBjdXJyZW50bHkgaXMgaGZjb25maWcKLSBb
+IF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3Zf
+MF8zXzEvbGxtX2VuZ2luZV9zcC5weToxMTIqKiAtIChzaGVuZ2d1YW5nbWlu
+Zyk6IG1heWJlIHdlIGNhbiBjaG9vc2UgaW5pdCBoZXJlIG9yIGZyb20gYXJn
+dW1lbnRzCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3Zs
+bG0vdmxsbV92XzBfM18xL2xsbV9lbmdpbmVfc3AucHk6MTQ1KiogLSBjaGVj
+ayBnZXRfbG9yYV90b2tlbml6ZXIgZnVuYwotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzNfMS9sbG1fZW5naW5l
+X3NwLnB5OjU4NioqIC0gY2hlY2sgdGhpcyBpbnB1dAotIFsgXSAqKmx1ZmZ5
+L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzNfMS9sbG1f
+ZW5naW5lX3NwLnB5OjY2MSoqIC0gd2UgbWF5IG5vdCBuZWVkIHRvIGRlY29k
+ZQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3Zs
+bG1fdl8wXzNfMS9tb2RlbF9sb2FkZXIucHk6NjcqKiAtIChzaGVuZ2d1YW5n
+bWluZyk6IGxhdGVzdCBjb21taXQgaW4gdmxsbSBmaXggYXdxIGZvciB0aGlz
+IGZ1bmN0aW9uIGFuZCBhZGQgbG9hZF93ZWlnaHRzCi0gWyBdICoqbHVmZnkv
+dmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfM18xL21vZGVs
+X2xvYWRlci5weTo5NioqIC0gKHBhZCB0byBiZSBkaXZpZGVkIGJ5IDQpCi0g
+WyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92
+XzBfM18xL21vZGVsX2xvYWRlci5weToyMjQqKiAtICh6aHVvaGFuKTogQ2hh
+bmdlIHRoZSBnZXRfbG9naXRzIHBhcnQgdG8gYSBzZXBhcmF0ZSBzdGFnZS4K
+LSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxt
+X3ZfMF8zXzEvdG9rZW5pemVyLnB5OjU2KiogLSAoc2dtKTogdGhlIGxvcmEg
+dG9rZW5pemVyIGlzIGFsc28gcGFzc2VkLCBidXQgbWF5IGJlIGRpZmZlcmVu
+dAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3Zs
+bG1fdl8wXzNfMS93ZWlnaHRfbG9hZGVycy5weTo2MioqIC0gY2hlY2sgbWVn
+YXRyb24KLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxs
+bS92bGxtX3ZfMF8zXzEvd2VpZ2h0X2xvYWRlcnMucHk6ODQqKiAtIG5lZWQg
+dG8gaW1wbGVtZW50IGEgZ2VuZXJhbCB3YXkgdG8gZGVhbCB3aXRoIHByZWZp
+eAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3Zs
+bG1fdl8wXzNfMS93b3JrZXIucHk6MTA5KiogLSBkbyBub3QgdXNlIGN1cHkK
+LSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxt
+X3ZfMF8zXzEvd29ya2VyLnB5OjIwOSoqIC0gKHdvb3N1ayk6IFByb2ZpbGUg
+c3dhcHBpbmcgb3ZlcmhlYWQgYW5kIG9wdGltaXplIGlmIG5lZWRlZC4KLSBb
+IF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3Zf
+MF8zXzEvd29ya2VyLnB5OjI5MSoqIC0gKHNoZW5nZ3VhbmdtaW5nKTogbWF5
+YmUgd2Ugc2hvdWxkIGFsc28gZmxhZyB0aGUgbWVnYXRyb24gaXMgaW5pdGlh
+bGl6ZWQKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxs
+bS92bGxtX3ZfMF80XzIvYXJnX3V0aWxzLnB5OjEwOSoqIC0gKHNoZW5nZ3Vh
+bmdtaW5nKTogZGVsZXRlIHRoZSB1bnVzZWQgYXJncwotIFsgXSAqKmx1ZmZ5
+L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9hcmdf
+dXRpbHMucHk6MTkyKiogLSAod29vc3VrKTogU3VwcG9ydCBmaW5lLWdyYWlu
+ZWQgc2VlZHMgKGUuZy4sIHNlZWQgcGVyIHJlcXVlc3QpLgotIFsgXSAqKmx1
+ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9h
+cmdfdXRpbHMucHk6MjU3KiogLSBzcGVjIGNvbmZpZwotIFsgXSAqKmx1ZmZ5
+L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9jb25m
+aWcucHk6MTM2KiogLSBmb3IgbXVsdGltb2RhbCBtb2RlbAotIFsgXSAqKmx1
+ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9s
+bG0ucHk6MjY4KiogLSAoc2hlbmdndWFuZ21pbmcpOiBtYXliZSB3ZSBjYW4g
+aGFjayB0aGUgYXV0b3JlZ3Jlc3NpdmUgbG9naWNzIHdpdGhvdXQgb25seSBh
+cHBseSBwb3N0IHByb2Nlc3MgZm9yIGJldHRlciBwZXJmb3JtYW5jZQotIFsg
+XSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8w
+XzRfMi9sbG0ucHk6MjcyKiogLSAoc2dtKTogd2UgY2FuIG9wdGltaXplIGl0
+IGJ5IG1ha2luZyB0aGUgZGF0YWxvYWRlciB5aWVsZCBMaXN0W2ludF0gd2l0
+aG91dCBwYWRkaW5nLgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9w
+YXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9sbG0ucHk6Mjg4KiogLSAoc2hlbmdn
+dWFuZ21pbmcpOiBjYW4gYmUgb3B0aW16aWVkIGJ5IHJld3JpdGUgdGhlIFNh
+bXBsZXIuX2dldF9sb2dwcm9icygpIGxvZ2l0cwotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9sbG1fZW5n
+aW5lX3NwLnB5OjEyOCoqIC0gKHdvb3N1ayk6IFByaW50IG1vcmUgY29uZmln
+cyBpbiBkZWJ1ZyBtb2RlLgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGly
+ZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9sbG1fZW5naW5lX3NwLnB5OjEz
+MCoqIC0gY3VycmVudGx5IGlzIGhmY29uZmlnCi0gWyBdICoqbHVmZnkvdmVy
+bC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNF8yL2xsbV9lbmdp
+bmVfc3AucHk6MTQzKiogLSAoc2hlbmdndWFuZ21pbmcpOiBtYXliZSB3ZSBj
+YW4gY2hvb3NlIGluaXQgaGVyZSBvciBmcm9tIGFyZ3VtZW50cwotIFsgXSAq
+Kmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzRf
+Mi9sbG1fZW5naW5lX3NwLnB5OjE0NSoqIC0gY2hlY2sgdG9rZW5pemVyIGNs
+YXNzCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0v
+dmxsbV92XzBfNF8yL2xsbV9lbmdpbmVfc3AucHk6MTUzKiogLSBkb24ndCBr
+bm93IHdoYXQncyB0aGUgdXNhZ2UKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF80XzIvbGxtX2VuZ2luZV9zcC5w
+eToyMjgqKiAtIChzZ20pOiBhZGQgZm9yIHZlcmwgYnV0IHdlIG1heSBub3Qg
+dG9rZW5pemVyIGluIFJvbGxvdXQKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF80XzIvbGxtX2VuZ2luZV9zcC5w
+eToyMzcqKiAtIGNoZWNrIHdoZXRoZXIgd2Ugc2hvdWxkIHJlYnVpbGQgdGhl
+IENVREFHcmFwaCBldmVyeSBpdGVyIHdoZW4gb2ZmbG9hZC9sb2FkIEtWQ2Fj
+aGUKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92
+bGxtX3ZfMF80XzIvbWVnYXRyb25fd2VpZ2h0X2xvYWRlcnMucHk6NjcqKiAt
+IGNoZWNrIG1lZ2F0cm9uCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJk
+X3BhcnR5L3ZsbG0vdmxsbV92XzBfNF8yL21lZ2F0cm9uX3dlaWdodF9sb2Fk
+ZXJzLnB5OjI1NCoqIC0gbmVlZCB0byBpbXBsZW1lbnQgYSBnZW5lcmFsIHdh
+eSB0byBkZWFsIHdpdGggcHJlZml4Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJs
+L3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNF8yL21lZ2F0cm9uX3dlaWdo
+dF9sb2FkZXJzLnB5OjI3MioqIC0gKHNoZW5nZ3VhbmdtaW5nKTogbGF0ZXN0
+IGNvbW1pdCBpbiB2bGxtIGZpeCBhd3EgZm9yIHRoaXMgZnVuY3Rpb24gYW5k
+IGFkZCBsb2FkX3dlaWdodHMKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhp
+cmRfcGFydHkvdmxsbS92bGxtX3ZfMF80XzIvbW9kZWxfbG9hZGVyLnB5OjE0
+MSoqIC0gKHNnbSk6IFRoaXMgaXMgYSBoYWNrLCB3ZSBuZWVkIHRvIHJlZ2lz
+dGVyIHRoZSBsb2FkX3dlaWdodCgpIGZ1bmMgZm9yIGVhY2ggbW9kZWwgaW4g
+dmxsbQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxt
+L3ZsbG1fdl8wXzRfMi9tb2RlbF9sb2FkZXIucHk6MjI2KiogLSAoc2dtKTog
+VGhpcyBpcyBhIGhhY2ssIHdlIG5lZWQgdG8gcmVnaXN0ZXIgdGhlIGxvYWRf
+d2VpZ2h0KCkgZnVuYyBmb3IgZWFjaCBtb2RlbCBpbiB2bGxtCi0gWyBdICoq
+bHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNF8y
+L21vZGVsX3J1bm5lci5weToyNzQqKiAtIChzZ20pOiBwZXJmb3JtIHNhbXBs
+aW5nIG9uIHJhbmsgMAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9w
+YXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9wYXJhbGxlbF9zdGF0ZS5weToyMzYq
+KiAtIHRoaXMgd2lsbCBoYW5nCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Ro
+aXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNF8yL3BhcmFsbGVsX3N0YXRlLnB5
+OjI0NSoqIC0gd2lsbCBoYW5nIHdoZW4gdXNlZCB3aXRoIGRldmljZSBtZXNo
+Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxs
+bV92XzBfNF8yL3BhcmFsbGVsX3N0YXRlLnB5OjI0NyoqIC0gaW5pdCB1c2lu
+ZyBkZXZpY2UgbWVzaAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9w
+YXJ0eS92bGxtL3ZsbG1fdl8wXzRfMi9zcG1kX2dwdV9leGVjdXRvci5weTo2
+MioqIC0gKHNnbSk6IHZlcmwgbm90IHN1cHBvcnQgc3BlY3VsYXRpdmUgZGVj
+b2RlIG5vdwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92
+bGxtL3ZsbG1fdl8wXzRfMi9zcG1kX2dwdV9leGVjdXRvci5weToyMDgqKiAt
+IChzZ20pOiBub3QgaW1wbGVtZW50ZWQgYXN5bmMgZXhlY3V0b3IgeWV0Ci0g
+WyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92
+XzBfNF8yL3Rva2VuaXplci5weTo2MSoqIC0gKHNnbSk6IHRoZSBsb3JhIHRv
+a2VuaXplciBpcyBhbHNvIHBhc3NlZCwgYnV0IG1heSBiZSBkaWZmZXJlbnQK
+LSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxt
+X3ZfMF80XzIvd29ya2VyLnB5OjMwKiogLSAoc2dtKTogY2hlY2sgd2h5IHZs
+bG0gaGFzIHNpbWlsYXIgZmlsZSBpbiB2bGxtLm1vZGVsX2V4ZWN1dG9yLnBh
+cmFsbGVsX3V0aWxzLnBhcmFsbGVsX3N0YXRlCi0gWyBdICoqbHVmZnkvdmVy
+bC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNF8yL3dvcmtlci5w
+eToyNzAqKiAtIChzZ20pOiBjaGVjayB3aGV0aGVyIG5lZWQgdGhpcwotIFsg
+XSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8w
+XzVfNC9hcmdfdXRpbHMucHk6NTMqKiAtIChzZ20pOiBjaGVjayB0aGlzCi0g
+WyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92
+XzBfNV80L2FyZ191dGlscy5weTo1NCoqIC0gKHNnbSk6IGNoZWNrIHRoaXMK
+LSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxt
+X3ZfMF81XzQvYXJnX3V0aWxzLnB5OjE0MyoqIC0gKHNoZW5nZ3VhbmdtaW5n
+KTogZGVsZXRlIHRoZSB1bnVzZWQgYXJncwotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC9hcmdfdXRpbHMu
+cHk6MjI2KiogLSAod29vc3VrKTogU3VwcG9ydCBmaW5lLWdyYWluZWQgc2Vl
+ZHMgKGUuZy4sIHNlZWQgcGVyIHJlcXVlc3QpLgotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC9hcmdfdXRp
+bHMucHk6MzY2KiogLSBzcGVjIGNvbmZpZwotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC9jb25maWcucHk6
+MTkxKiogLSBjaGVjayB3aGV0aGVyIHRoaXMgaXMgbmVjZXNzYXJ5Ci0gWyBd
+ICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBf
+NV80L2xsbS5weToxNDgqKiAtIGNoZWNrIHVzYWdlY29udGV4dAotIFsgXSAq
+Kmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzVf
+NC9sbG0ucHk6MjA1KiogLSAoc2dtKTogd2UgY2FuIG9wdGltaXplIGl0IGJ5
+IG1ha2luZyB0aGUgZGF0YWxvYWRlciB5aWVsZCBMaXN0W2ludF0gd2l0aG91
+dCBwYWRkaW5nLgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0
+eS92bGxtL3ZsbG1fdl8wXzVfNC9sbG0ucHk6MjIxKiogLSAoc2hlbmdndWFu
+Z21pbmcpOiBjYW4gYmUgb3B0aW16aWVkIGJ5IHJld3JpdGUgdGhlIFNhbXBs
+ZXIuX2dldF9sb2dwcm9icygpIGxvZ2l0cwotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC90aGlyZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC9sbG1fZW5naW5l
+X3NwLnB5OjE0MyoqIC0gKHdvb3N1ayk6IFByaW50IG1vcmUgY29uZmlncyBp
+biBkZWJ1ZyBtb2RlLgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9w
+YXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC9sbG1fZW5naW5lX3NwLnB5OjE2MCoq
+IC0gKHNoZW5nZ3VhbmdtaW5nKTogbWF5YmUgd2UgY2FuIGNob29zZSBpbml0
+IGhlcmUgb3IgZnJvbSBhcmd1bWVudHMKLSBbIF0gKipsdWZmeS92ZXJsL3Zl
+cmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvbGxtX2VuZ2luZV9z
+cC5weToyNjIqKiAtIChzZ20pOiBhZGQgZm9yIHZlcmwgYnV0IHdlIG1heSBu
+b3QgdG9rZW5pemVyIGluIFJvbGxvdXQKLSBbIF0gKipsdWZmeS92ZXJsL3Zl
+cmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvbGxtX2VuZ2luZV9z
+cC5weToyNzEqKiAtIGNoZWNrIHdoZXRoZXIgd2Ugc2hvdWxkIHJlYnVpbGQg
+dGhlIENVREFHcmFwaCBldmVyeSBpdGVyIHdoZW4gb2ZmbG9hZC9sb2FkIEtW
+Q2FjaGUKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxs
+bS92bGxtX3ZfMF81XzQvbWVnYXRyb25fd2VpZ2h0X2xvYWRlcnMucHk6Njcq
+KiAtIGNoZWNrIG1lZ2F0cm9uCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Ro
+aXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNV80L21lZ2F0cm9uX3dlaWdodF9s
+b2FkZXJzLnB5OjI1NCoqIC0gbmVlZCB0byBpbXBsZW1lbnQgYSBnZW5lcmFs
+IHdheSB0byBkZWFsIHdpdGggcHJlZml4Ci0gWyBdICoqbHVmZnkvdmVybC92
+ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNV80L21lZ2F0cm9uX3dl
+aWdodF9sb2FkZXJzLnB5OjI3MioqIC0gKHNoZW5nZ3VhbmdtaW5nKTogbGF0
+ZXN0IGNvbW1pdCBpbiB2bGxtIGZpeCBhd3EgZm9yIHRoaXMgZnVuY3Rpb24g
+YW5kIGFkZCBsb2FkX3dlaWdodHMKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvbW9kZWxfbG9hZGVyLnB5
+OjE1MioqIC0gKHNnbSk6IFRoaXMgaXMgYSBoYWNrLCB3ZSBuZWVkIHRvIHJl
+Z2lzdGVyIHRoZSBsb2FkX3dlaWdodCgpIGZ1bmMgZm9yIGVhY2ggbW9kZWwg
+aW4gdmxsbQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92
+bGxtL3ZsbG1fdl8wXzVfNC9tb2RlbF9sb2FkZXIucHk6MjM5KiogLSAoc2dt
+KTogVGhpcyBpcyBhIGhhY2ssIHdlIG5lZWQgdG8gcmVnaXN0ZXIgdGhlIGxv
+YWRfd2VpZ2h0KCkgZnVuYyBmb3IgZWFjaCBtb2RlbCBpbiB2bGxtCi0gWyBd
+ICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBf
+NV80L3BhcmFsbGVsX3N0YXRlLnB5Ojk0KiogLSAoc2dtKTogZGV2aWF0ZSBm
+cm9tIHRoZSB2MC41LjQsIG5vdCBwcCBub3cKLSBbIF0gKipsdWZmeS92ZXJs
+L3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvcGFyYWxsZWxf
+c3RhdGUucHk6MTM4KiogLSBjaGVjayB3aHkgVHJ1ZSBpcyBub3Qgd29yayBp
+biBSYXkgdHJhaW5lcgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9w
+YXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC9wYXJhbGxlbF9zdGF0ZS5weToxNjUq
+KiAtIGNoZWNrIHdoeSBUcnVlIGlzIG5vdCB3b3JrIGluIFJheSB0cmFpbmVy
+Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxs
+bV92XzBfNV80L3BhcmFsbGVsX3N0YXRlLnB5OjE3NyoqIC0gaW5pdCB1c2lu
+ZyBkZXZpY2UgbWVzaCAobm90IHN1cHBvcnQgaHlicmlkIGVuZ2luZSBub3cp
+Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0vdmxs
+bV92XzBfNV80L3BhcmFsbGVsX3N0YXRlLnB5OjI0OSoqIC0gY2hlY2sgd2h5
+IFRydWUgaXMgbm90IHdvcmsgaW4gUmF5IHRyYWluZXIKLSBbIF0gKipsdWZm
+eS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvcGFy
+YWxsZWxfc3RhdGUucHk6MjUzKiogLSBpbml0IHVzaW5nIGRldmljZSBtZXNo
+IChub3Qgc3VwcG9ydCBoeWJyaWQgZW5naW5lIG5vdykKLSBbIF0gKipsdWZm
+eS92ZXJsL3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvc3Bt
+ZF9ncHVfZXhlY3V0b3IucHk6NjUqKiAtIChzZ20pOiB2ZXJsIG5vdCBzdXBw
+b3J0IHNwZWN1bGF0aXZlIGRlY29kZSBub3cKLSBbIF0gKipsdWZmeS92ZXJs
+L3ZlcmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvc3BtZF9ncHVf
+ZXhlY3V0b3IucHk6MjQzKiogLSAoc2dtKTogbm90IGltcGxlbWVudGVkIGFz
+eW5jIGV4ZWN1dG9yIHlldAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGly
+ZF9wYXJ0eS92bGxtL3ZsbG1fdl8wXzVfNC90b2tlbml6ZXIucHk6NjEqKiAt
+IChzZ20pOiB0aGUgbG9yYSB0b2tlbml6ZXIgaXMgYWxzbyBwYXNzZWQsIGJ1
+dCBtYXkgYmUgZGlmZmVyZW50Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Ro
+aXJkX3BhcnR5L3ZsbG0vdmxsbV92XzBfNV80L3dvcmtlci5weToyOSoqIC0g
+KHNnbSk6IGNoZWNrIHdoeSB2bGxtIGhhcyBzaW1pbGFyIGZpbGUgaW4gdmxs
+bS5tb2RlbF9leGVjdXRvci5wYXJhbGxlbF91dGlscy5wYXJhbGxlbF9zdGF0
+ZQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90aGlyZF9wYXJ0eS92bGxtL3Zs
+bG1fdl8wXzVfNC93b3JrZXIucHk6ODQqKiAtIHdlIGRvbid0IG5lZWQgZHJp
+dmVyCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RoaXJkX3BhcnR5L3ZsbG0v
+dmxsbV92XzBfNV80L3dvcmtlci5weToxMDMqKiAtIChzZ20pOiBzZXQgY29y
+cmVjdCBtb2RlbCBydW5uZXIgY2xhc3MKLSBbIF0gKipsdWZmeS92ZXJsL3Zl
+cmwvdGhpcmRfcGFydHkvdmxsbS92bGxtX3ZfMF81XzQvd29ya2VyLnB5OjMw
+MSoqIC0gKHNnbSk6IGNoZWNrIHdoZXRoZXIgbmVlZCB0aGlzCi0gWyBdICoq
+bHVmZnkvdmVybC92ZXJsL3RyYWluZXIvZnNkcF9zZnRfdHJhaW5lci5weTo3
+NyoqIC0gYWRkIGNoZWNrcG9pbnQgbWFuYWdlcgotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC90cmFpbmVyL2ZzZHBfc2Z0X3RyYWluZXIucHk6MTQwKiogLSAo
+emhhbmdjaGkudXNjMTk5Mik6Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Ry
+YWluZXIvZnNkcF9zZnRfdHJhaW5lci5weToxNTkqKiAtIEltcGxlbWVudCBt
+b2RlbCBsb2FkaW5nIHdpdGggcHJvcGVyIGluaXRpYWxpemF0aW9uIGNvbnRl
+eHQKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9mc2RwX3NmdF90
+cmFpbmVyLnB5OjE2MCoqIC0gQWRkIHN1cHBvcnQgZm9yIGRpZmZlcmVudCBt
+b2RlbCB0eXBlcyBhbmQgY29uZmlndXJhdGlvbnMKLSBbIF0gKipsdWZmeS92
+ZXJsL3ZlcmwvdHJhaW5lci9mc2RwX3NmdF90cmFpbmVyLnB5OjE2MSoqIC0g
+SW1wbGVtZW50IG1lbW9yeS1lZmZpY2llbnQgbW9kZWwgbG9hZGluZyBmb3Ig
+bGFyZ2UgbW9kZWxzCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RyYWluZXIv
+ZnNkcF9zZnRfdHJhaW5lci5weToxNjIqKiAtIEFkZCBtb2RlbCB2YWxpZGF0
+aW9uIGFuZCBjb21wYXRpYmlsaXR5IGNoZWNrcwotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC90cmFpbmVyL2ZzZHBfc2Z0X3RyYWluZXIucHk6MTY1KiogLSBD
+b21wbGV0ZSBtb2RlbCBsb2FkaW5nIGltcGxlbWVudGF0aW9uCi0gWyBdICoq
+bHVmZnkvdmVybC92ZXJsL3RyYWluZXIvZnNkcF9zZnRfdHJhaW5lci5weTox
+NjYqKiAtIEFkZCBzdXBwb3J0IGZvciBjdXN0b20gbW9kZWwgYXJjaGl0ZWN0
+dXJlcwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90cmFpbmVyL2ZzZHBfc2Z0
+X3RyYWluZXIucHk6MTY3KiogLSBJbXBsZW1lbnQgcHJvcGVyIGR0eXBlIGFu
+ZCBhdHRlbnRpb24gY29uZmlndXJhdGlvbgotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC90cmFpbmVyL2ZzZHBfc2Z0X3RyYWluZXIucHk6MTcwKiogLSBJbXBs
+ZW1lbnQgZ3JhZGllbnQgY2hlY2twb2ludGluZyBjb25maWd1cmF0aW9uCi0g
+WyBdICoqbHVmZnkvdmVybC92ZXJsL3RyYWluZXIvZnNkcF9zZnRfdHJhaW5l
+ci5weToxNzEqKiAtIEFkZCBtZW1vcnkgdXNhZ2Ugb3B0aW1pemF0aW9uIHN0
+cmF0ZWdpZXMKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9mc2Rw
+X3NmdF90cmFpbmVyLnB5OjE3MioqIC0gQ29uZmlndXJlIG1peGVkIHByZWNp
+c2lvbiB0cmFpbmluZyBzZXR0aW5ncwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVy
+bC90cmFpbmVyL2ZzZHBfc2Z0X3RyYWluZXIucHk6MTczKiogLSBJbXBsZW1l
+bnQgRlNEUCBzaGFyZGluZyBhbmQgd3JhcHBpbmcgcG9saWNpZXMKLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9mc2RwX3NmdF90cmFpbmVyLnB5
+OjE3NCoqIC0gQWRkIENQVSBvZmZsb2FkaW5nIGNvbmZpZ3VyYXRpb24gZm9y
+IG1lbW9yeSBvcHRpbWl6YXRpb24KLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dHJhaW5lci9mc2RwX3NmdF90cmFpbmVyLnB5OjE3NSoqIC0gU2V0IHVwIGRp
+c3RyaWJ1dGVkIHRyYWluaW5nIHBhcmFtZXRlcnMgcHJvcGVybHkKLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9mc2RwX3NmdF90cmFpbmVyLnB5
+OjE3OCoqIC0gSW5pdGlhbGl6ZSBGU0RQIHdyYXBwZWQgbW9kZWwKLSBbIF0g
+KipsdWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9mc2RwX3NmdF90cmFpbmVyLnB5
+OjMwMSoqIC0gYWRkIGEgdW5pZmllZCB0cmFja2luZwotIFsgXSAqKmx1ZmZ5
+L3ZlcmwvdmVybC90cmFpbmVyL2ZzZHBfc2Z0X3RyYWluZXIucHk6MzE4Kiog
+LSAoemhhbmdjaGkudXNjMTk5MikgYWRkIGJhY2sgY2hlY2twb2ludCBtYW5h
+Z2VyLiBDdXJyZW50bHksIGl0IGJsb2NrcyB3aGVuIHVwbG9hZGluZyB0byBo
+ZGZzLiBTbyB2ZXJ5IHNsb3cuCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Ry
+YWluZXIvbWFpbl9wcG8ucHk6NTAqKiAtIEltcGxlbWVudCByZXdhcmQgY29t
+cHV0YXRpb24gZm9yIGRpZmZlcmVudCBkYXRhIHNvdXJjZXMKLSBbIF0gKips
+dWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9tYWluX3Bwby5weTo1MyoqIC0gQWRk
+IHN1cHBvcnQgZm9yIHBhcmFsbGVsIHByb2Nlc3Npbmcgb2YgcmV3YXJkIGNv
+bXB1dGF0aW9uCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RyYWluZXIvbWFp
+bl9wcG8ucHk6NTQqKiAtIEltcGxlbWVudCBwcm9wZXIgc2VxdWVuY2UgZGVj
+b2RpbmcgYW5kIHZhbGlkYXRpb24KLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dHJhaW5lci9tYWluX3Bwby5weTo1NSoqIC0gQWRkIHRocmVhZC1zYWZlIGxv
+Z2dpbmcgYW5kIGRlYnVnZ2luZyBmdW5jdGlvbmFsaXR5Ci0gWyBdICoqbHVm
+ZnkvdmVybC92ZXJsL3RyYWluZXIvbWFpbl9wcG8ucHk6NTYqKiAtIE9wdGlt
+aXplIG1lbW9yeSB1c2FnZSBmb3IgbGFyZ2UgYmF0Y2ggcHJvY2Vzc2luZwot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90cmFpbmVyL21haW5fcHBvLnB5OjYy
+KiogLSBFeHRyYWN0IGFuZCB2YWxpZGF0ZSBwcm9tcHQgYW5kIHJlc3BvbnNl
+IHNlcXVlbmNlcwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90cmFpbmVyL21h
+aW5fcHBvLnB5OjYzKiogLSBEZWNvZGUgc2VxdWVuY2VzIHRvIHRleHQgZm9y
+bWF0Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RyYWluZXIvbWFpbl9wcG8u
+cHk6NjQqKiAtIEFwcGx5IGFwcHJvcHJpYXRlIHJld2FyZCBmdW5jdGlvbiBi
+YXNlZCBvbiBkYXRhIHNvdXJjZQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90
+cmFpbmVyL21haW5fcHBvLnB5OjY1KiogLSBIYW5kbGUgZWRnZSBjYXNlcyBh
+bmQgZXJyb3IgY29uZGl0aW9ucwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90
+cmFpbmVyL21haW5fcHBvLnB5OjcwKiogLSBJbXBsZW1lbnQgYmF0Y2gtd2lz
+ZSByZXdhcmQgY29tcHV0YXRpb24KLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dHJhaW5lci9tYWluX3Bwby5weTo3MSoqIC0gQWRkIHByb3BlciBlcnJvciBo
+YW5kbGluZyBhbmQgdmFsaWRhdGlvbgotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVy
+bC90cmFpbmVyL3Bwby9yYXlfdHJhaW5lci5weToxMjkqKiAtIGFkZCBvdGhl
+ciB3YXlzIHRvIGVzdGltYXRlIGFkdmFudGFnZXMKLSBbIF0gKipsdWZmeS92
+ZXJsL3ZlcmwvdHJhaW5lci9wcG8vcmF5X3RyYWluZXIucHk6MjA3KiogLSBh
+ZGQgcmVzcG9uc2UgbGVuZ3RoCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3Ry
+YWluZXIvcHBvL3JheV90cmFpbmVyLnB5OjMzMCoqIC0gc3VwcG9ydCBlYWNo
+IHJvbGUgaGF2ZSBpbmRpdmlkdWFsIHJheV93b3JrZXJfZ3JvdXBfY2xzLAot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC90cmFpbmVyL3Bwby9yYXlfdHJhaW5l
+ci5weTozNzkqKiAtIHdlIGhhdmUgdG8gbWFrZSBzdXJlIHRoZSBiYXRjaCBz
+aXplIGlzIGRpdmlzaWJsZSBieSB0aGUgZHAgc2l6ZQotIFsgXSAqKmx1ZmZ5
+L3ZlcmwvdmVybC90cmFpbmVyL3Bwby9yYXlfdHJhaW5lci5weTo2MzIqKiAt
+IGNoZWNrIHBhdGgKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdHJhaW5lci9w
+cG8vcmF5X3RyYWluZXIucHk6NjY3KiogLSBmcm9tIHJlbW90ZSBub3QgaW1w
+bGVtZW50ZWQgeWV0Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3RyYWluZXIv
+cHBvL3JheV90cmFpbmVyLnB5Ojg4MCoqIC0gbWFrZSBhIGNhbm9uaWNhbCBs
+b2dnZXIgdGhhdCBzdXBwb3J0cyB2YXJpb3VzIGJhY2tlbmQKLSBbIF0gKips
+dWZmeS92ZXJsL3ZlcmwvdXRpbHMvY2hlY2twb2ludC9mc2RwX2NoZWNrcG9p
+bnRfbWFuYWdlci5weToxMDEqKiAtIHNoYWxsIHdlIHJlbW92ZSBwcmV2aW91
+cyBja3B0IGV2ZXJ5IHNhdmU/Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3V0
+aWxzL2NoZWNrcG9pbnQvZnNkcF9jaGVja3BvaW50X21hbmFnZXIucHk6MTM1
+KiogLSBhZGRyZXNzIG9wdGltaXplciBpcyBOb25lCi0gWyBdICoqbHVmZnkv
+dmVybC92ZXJsL3V0aWxzL2hkZnNfaW8ucHk6NjcqKiAtIChoYWliaW4ubGlu
+KToKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdXRpbHMvaGRmc19pby5weTox
+MDIqKiAtIChoYWliaW4ubGluKToKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+dXRpbHMvbWVnYXRyb25fdXRpbHMucHk6MjAyKiogLSAoc2dtKTogY2hlY2sg
+aG93IHRvIGRpc2FibGUgbWVnYXRyb24gdGltZXJzCi0gWyBdICoqbHVmZnkv
+dmVybC92ZXJsL3V0aWxzL21vZGVsLnB5OjE2NCoqIC0gd2UgY2FuIG1ha2Ug
+dGhpcyBmYXN0ZXIKLSBbIF0gKipsdWZmeS92ZXJsL3ZlcmwvdXRpbHMvbW9k
+ZWwucHk6MjcyKiogLSB0byBmaW5kIGEgYmV0dGVyIHdheSB0byBsb2FkIG1p
+c3RyYWw3Yi1ybSBsbV9oZWFkCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3V0
+aWxzL3RvcmNoX2Z1bmN0aW9uYWwucHk6MzYyKiogLSBhZGQgdGhlbSBiYWNr
+Ci0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3dvcmtlcnMvYWN0b3IvbWVnYXRy
+b25fYWN0b3IucHk6MTU4KiogLSAoemhhbmdjaGkudXNjMTk5Mik6IGFjdHVh
+bGx5LCB0aGlzIGZ1bmN0aW9uIHNob3VsZCBvbmx5IHJldHVybiBsb2dfcHJv
+YiBhbmQgdGhpcyBsb2dpYyBzaG91bGQgYmUgaGFuZGxlZCBieSB1c2VyIG91
+dHNpZGUKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9hY3Rvci9t
+ZWdhdHJvbl9hY3Rvci5weToyMjUqKiAtIGFjdHVhbGx5LCB3ZSBqdXN0IG5l
+ZWQgdG8gY29udHJvbCB0aGUgc2FtcGxpbmcgb3JkZXIuCi0gWyBdICoqbHVm
+ZnkvdmVybC92ZXJsL3dvcmtlcnMvYWN0b3IvbWVnYXRyb25fYWN0b3IucHk6
+MzAxKiogLSB3ZSBtYXkgdXNlIHRoZSBuZXcgc2NoZWR1bGUgaW5zdGVhZAot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJzL2NyaXRpYy9tZWdhdHJv
+bl9jcml0aWMucHk6MTc2KiogLSB3ZSBtYXkgdXNlIHRoZSBuZXcgc2NoZWR1
+bGUgaW5zdGVhZAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJzL2Zz
+ZHBfd29ya2Vycy5weTo4OCoqIC0gKHNnbSk6IHN1cHBvcnQgRlNEUCBoeWJy
+aWQgc2hhcmQgZm9yIGxhcmdlciBtb2RlbAotIFsgXSAqKmx1ZmZ5L3Zlcmwv
+dmVybC93b3JrZXJzL2ZzZHBfd29ya2Vycy5weToxMTcqKiAtIGl0IHNlZW1z
+IHRoYXQgbWFudWFsIG9mZmxvYWQgaXMgc2xvd2x5IHRoYW4gRlNEUCBvZmZs
+b2FkCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3dvcmtlcnMvZnNkcF93b3Jr
+ZXJzLnB5OjE1NyoqIC0gKHpoYW5nY2hpLnVzYzE5OTIpOiAxLiBzdXBwb3J0
+IGNyZWF0ZSBmcm9tIHJhbmRvbSBpbml0aWFsaXplZCBtb2RlbC4gMi4gU3Vw
+cG9ydCBpbml0IHdpdGggRlNEUCBkaXJlY3RseQotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC93b3JrZXJzL2ZzZHBfd29ya2Vycy5weToyMjUqKiAtICh6aGFu
+Z2NoaS51c2MxOTkyLCBzaGVuZ2d1YW5nbWluZykgZml4IG1lLiBDdXJyZW50
+LCBhdXRvX3dyYXBfcG9saWN5IGNhdXNlcyBIRlJvbGxvdXQgdG8gaGFuZyBp
+biBHZW1tYQotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJzL2ZzZHBf
+d29ya2Vycy5weToyMzMqKiAtIGFkZCB0cmFuc2Zvcm1lciBwb2xpY3kKLSBb
+IF0gKipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9mc2RwX3dvcmtlcnMucHk6
+MjUyKiogLSBhZGQgbW9yZSBvcHRpbWl6ZXIgYXJncyBpbnRvIGNvbmZpZwot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJzL2ZzZHBfd29ya2Vycy5w
+eToyNzgqKiAtIChzZ20pOiBzdXBwb3J0IEZTRFAgaHlicmlkIHNoYXJkIGZv
+ciBsYXJnZXIgbW9kZWwKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vy
+cy9mc2RwX3dvcmtlcnMucHk6Mjg5KiogLSBhIHNoYXJkaW5nIG1hbmFnZXIg
+dGhhdCBkbyBub3RoaW5nPwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3Jr
+ZXJzL2ZzZHBfd29ya2Vycy5weTo0MTYqKiAtIGhlcmUsIHdlIHNob3VsZCBy
+ZXR1cm4gYWxsIG1ldHJpY3MKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwvd29y
+a2Vycy9mc2RwX3dvcmtlcnMucHk6ODExKiogLSAoc2dtKTogd2UgbWF5IG5l
+ZWQgdG8gZXh0cmFjdCBpdCB0byBkcF9yZXdhcmRfbW9kZWwucHkKLSBbIF0g
+KipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9tZWdhdHJvbl93b3JrZXJzLnB5
+OjEwNioqIC0gKHNnbSk6IEN1cnJlbnRseSwgd2Ugb25seSBzdXBwb3J0IHJl
+ZmVyZW5jZSBtb2RlbCBwYXJhbSBvZmZsb2FkCi0gWyBdICoqbHVmZnkvdmVy
+bC92ZXJsL3dvcmtlcnMvbWVnYXRyb25fd29ya2Vycy5weToyMDQqKiAtIGFk
+ZCBtb3JlIG9wdGltaXplciBhcmdzIGludG8gY29uZmlnCi0gWyBdICoqbHVm
+ZnkvdmVybC92ZXJsL3dvcmtlcnMvbWVnYXRyb25fd29ya2Vycy5weTozMzgq
+KiAtIGhlcmUsIHdlIHNob3VsZCByZXR1cm4gYWxsIG1ldHJpY3MKLSBbIF0g
+KipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9tZWdhdHJvbl93b3JrZXJzLnB5
+OjQ0NCoqIC0gKHNnbSk6IHN1cHBvcnQgY3JpdGljIG1vZGVsIG9mZmxvYWQK
+LSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9tZWdhdHJvbl93b3Jr
+ZXJzLnB5OjQ3OCoqIC0gc3VwcG9ydCB2cHAgaGVyZQotIFsgXSAqKmx1ZmZ5
+L3ZlcmwvdmVybC93b3JrZXJzL21lZ2F0cm9uX3dvcmtlcnMucHk6NTA3Kiog
+LSBhZGQgbW9yZSBvcHRpbWl6ZXIgYXJncyBpbnRvIGNvbmZpZwotIFsgXSAq
+Kmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJzL21lZ2F0cm9uX3dvcmtlcnMucHk6
+NjY3KiogLSBhZGQgbW9yZSBvcHRpbWl6ZXIgYXJncyBpbnRvIGNvbmZpZwot
+IFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJzL21lZ2F0cm9uX3dvcmtl
+cnMucHk6NzIwKiogLSByZXdhcmQgbW9kZWwgdXNlIGl0c2VsZiB0b2tlbml6
+ZXIgaW5zdGVhZCBvZiBzZnQgdG9rZW5pemVyCi0gWyBdICoqbHVmZnkvdmVy
+bC92ZXJsL3dvcmtlcnMvcmV3YXJkX21vZGVsL21lZ2F0cm9uL3Jld2FyZF9t
+b2RlbC5weToxNDUqKiAtIChzZ20pOiBjaGVjayB3aHkgaXMgYmZsb2F0MTYK
+LSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9yZXdhcmRfbW9kZWwv
+bWVnYXRyb24vcmV3YXJkX21vZGVsLnB5OjE5MioqIC0gYWN0dWFsbHksIHdl
+IGp1c3QgbmVlZCB0byBjb250cm9sIHRoZSBzYW1wbGluZyBvcmRlci4KLSBb
+IF0gKipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9yZXdhcmRfbW9kZWwvbWVn
+YXRyb24vcmV3YXJkX21vZGVsLnB5OjIzMyoqIC0gd2UgbWF5IHVzZSB0aGUg
+bmV3IHNjaGVkdWxlIGluc3RlYWQKLSBbIF0gKipsdWZmeS92ZXJsL3Zlcmwv
+d29ya2Vycy9yb2xsb3V0L2hmX3JvbGxvdXQucHk6OTgqKiAtIGZpbHRlciBv
+dXQgdGhlIHNlcSB3aXRoIG5vIGFuc3dlcnMgbGlrZSBkcy1jaGF0Ci0gWyBd
+ICoqbHVmZnkvdmVybC92ZXJsL3dvcmtlcnMvc2hhcmRpbmdfbWFuYWdlci9m
+c2RwX3VseXNzZXMucHk6NDkqKiAtIGNoZWNrIGhvdyB0byBzZXQgc2VlZCBm
+b3IgZWFjaCBtb2RlbAotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVybC93b3JrZXJz
+L3NoYXJkaW5nX21hbmFnZXIvZnNkcF91bHlzc2VzLnB5OjU2KiogLSBjaGVj
+ayBob3cgdG8gc2V0IHNlZWQgZm9yIGVhY2ggbW9kZWwKLSBbIF0gKipsdWZm
+eS92ZXJsL3Zlcmwvd29ya2Vycy9zaGFyZGluZ19tYW5hZ2VyL2ZzZHBfdmxs
+bS5weTo4MioqIC0gb2ZmbG9hZCBGU0RQIG1vZGVsIHdlaWdodHMKLSBbIF0g
+KipsdWZmeS92ZXJsL3Zlcmwvd29ya2Vycy9zaGFyZGluZ19tYW5hZ2VyL2Zz
+ZHBfdmxsbS5weToxMTMqKiAtIEN1cnJlbnQgaW1wbCBkb2Vzbid0IGNvbnNp
+ZGVyIEZTRFAgd2l0aCB0b3JjaCBtaWNyby1kcAotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC93b3JrZXJzL3NoYXJkaW5nX21hbmFnZXIvZnNkcF92bGxtLnB5
+OjEyMioqIC0gQ3VycmVudCBpbXBsIGRvZXNuJ3QgY29uc2lkZXIgRlNEUCB3
+aXRoIHRvcmNoIG1pY3JvLWRwCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3dv
+cmtlcnMvc2hhcmRpbmdfbWFuYWdlci9mc2RwX3ZsbG0ucHk6MTMwKiogLSBz
+aGFsbCB3ZSBidWlsZCBhIG1pY3JvX2RwIGdyb3VwIGZvciB2bGxtIHdoZW4g
+aW50ZWdyYXRpbmcgd2l0aCB2TExNPwotIFsgXSAqKmx1ZmZ5L3ZlcmwvdmVy
+bC93b3JrZXJzL3NoYXJkaW5nX21hbmFnZXIvbWVnYXRyb25fdmxsbS5weTo3
+NioqIC0gYWZ0ZXIgYmluZGluZyB0byB0aGUgbWVtb3J5IGJ1ZmZlciwgd2Ug
+Y2FuIGxvYWQgdGhlIGNoZWNrcG9pbnQgaGVyZQotIFsgXSAqKmx1ZmZ5L3Zl
+cmwvdmVybC93b3JrZXJzL3NoYXJkaW5nX21hbmFnZXIvbWVnYXRyb25fdmxs
+bS5weToyNTMqKiAtIChzZ20pOiB0aGlzIG1heSBub3QgYmUgdHJ1ZSBmb3Ig
+RlNEUCAtPiB2TExNCi0gWyBdICoqbHVmZnkvdmVybC92ZXJsL3dvcmtlcnMv
+c2hhcmRpbmdfbWFuYWdlci9tZWdhdHJvbl92bGxtLnB5OjMyMyoqIC0gKHpo
+YW5nY2hpLnVzYzE5OTIpIFdlIGNhbiBjb25zaWRlciBjb3B5IG5vbi10cCB3
+ZWlnaHQgdG8gYW5vdGhlciBpbmZlciBidWZmZXIuCgojIyDwn6SdIENvbnRy
+aWJ1dGluZwoKMS4gUGljayBhIFRPRE8gaXRlbSBmcm9tIHRoZSBsaXN0IGFi
+b3ZlCjIuIEltcGxlbWVudCB0aGUgZnVuY3Rpb25hbGl0eQozLiBUZXN0IHlv
+dXIgaW1wbGVtZW50YXRpb24KNC4gVXBkYXRlIHRoaXMgUkVBRE1FIHdoZW4g
+VE9ET3MgYXJlIGNvbXBsZXRlZAoK
